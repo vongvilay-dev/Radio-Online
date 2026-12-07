@@ -6,15 +6,66 @@
   <title>ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio)</title>
   <style>
     :root {
-      --bg: #0f172a;
+      --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
+      --app-bg: rgba(30, 41, 59, 0.92);
+      --app-border: rgba(255, 255, 255, 0.08);
+      --now-bg: rgba(15, 23, 42, 0.75);
+      --now-border: rgba(255, 255, 255, 0.07);
       --card: #1e293b;
       --card-hover: #334155;
+      --active-bg: rgba(56, 189, 248, 0.14);
       --accent: #38bdf8;
-      --accent-dark: #0284c7;
+      --accent-hover: #7dd3fc;
+      --play-text: #082f49;
       --text: #f8fafc;
+      --section-text: #e2e8f0;
       --muted: #94a3b8;
-      --danger: #ef4444;
+      --badge-bg: rgba(255, 255, 255, 0.08);
       --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.15);
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    body[data-theme="light"] {
+      --bg-gradient: linear-gradient(135deg, #e0f2fe, #f8fafc);
+      --app-bg: rgba(255, 255, 255, 0.94);
+      --app-border: rgba(15, 23, 42, 0.08);
+      --now-bg: #f1f5f9;
+      --now-border: rgba(15, 23, 42, 0.08);
+      --card: #f8fafc;
+      --card-hover: #e2e8f0;
+      --active-bg: rgba(2, 132, 199, 0.12);
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --play-text: #ffffff;
+      --text: #0f172a;
+      --section-text: #1e293b;
+      --muted: #64748b;
+      --badge-bg: rgba(15, 23, 42, 0.06);
+      --success: #15803d;
+      --success-bg: rgba(34, 197, 94, 0.16);
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    body[data-theme="neon"] {
+      --bg-gradient: linear-gradient(135deg, #120428, #2a0845);
+      --app-bg: rgba(29, 10, 56, 0.92);
+      --app-border: rgba(244, 114, 182, 0.22);
+      --now-bg: rgba(16, 5, 34, 0.82);
+      --now-border: rgba(192, 132, 252, 0.18);
+      --card: #270d4a;
+      --card-hover: #3b146e;
+      --active-bg: rgba(244, 114, 182, 0.18);
+      --accent: #f472b6;
+      --accent-hover: #f9a8d4;
+      --play-text: #25051b;
+      --text: #fdf4ff;
+      --section-text: #f5d0fe;
+      --muted: #c084fc;
+      --badge-bg: rgba(255, 255, 255, 0.08);
+      --success: #4ade80;
+      --success-bg: rgba(74, 222, 128, 0.16);
+      --shadow: 0 20px 55px rgba(236, 72, 153, 0.22);
     }
 
     * {
@@ -25,29 +76,33 @@
     }
 
     body {
-      background: linear-gradient(135deg, #0f172a, #1e1b4b);
+      background: var(--bg-gradient);
       color: var(--text);
       min-height: 100vh;
       display: flex;
       justify-content: center;
       padding: 24px 16px;
+      transition: background 0.3s ease, color 0.25s ease;
     }
 
     .app {
       width: 100%;
       max-width: 680px;
-      background: rgba(30, 41, 59, 0.92);
+      background: var(--app-bg);
       backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--app-border);
       border-radius: 20px;
       padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      box-shadow: var(--shadow);
+      transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
       margin-bottom: 20px;
     }
 
@@ -58,28 +113,58 @@
       gap: 10px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-switcher {
+      display: flex;
+      background: var(--badge-bg);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .theme-btn.active {
+      background: var(--accent);
+      color: var(--play-text);
+    }
+
     .status-badge {
       font-size: 0.8rem;
       padding: 6px 12px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--badge-bg);
       color: var(--muted);
     }
 
     .status-badge.live {
-      background: rgba(34, 197, 94, 0.15);
+      background: var(--success-bg);
       color: var(--success);
     }
 
     .now-playing {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--now-bg);
+      border: 1px solid var(--now-border);
       border-radius: 16px;
       padding: 20px;
       margin-bottom: 20px;
       display: flex;
       flex-direction: column;
       gap: 16px;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .station-meta .label {
@@ -109,21 +194,26 @@
       padding: 10px 16px;
       font-weight: 600;
       font-size: 0.92rem;
-      transition: transform 0.12s ease, background 0.2s ease;
+      transition: transform 0.12s ease, background 0.2s ease, color 0.2s ease;
     }
 
     button:active {
       transform: scale(0.97);
     }
 
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
     .btn-play {
       background: var(--accent);
-      color: #082f49;
+      color: var(--play-text);
       min-width: 120px;
     }
 
-    .btn-play:hover {
-      background: #7dd3fc;
+    .btn-play:not(:disabled):hover {
+      background: var(--accent-hover);
     }
 
     .volume-box {
@@ -144,7 +234,7 @@
     .section-title {
       font-size: 1rem;
       margin-bottom: 12px;
-      color: #e2e8f0;
+      color: var(--section-text);
     }
 
     .station-list {
@@ -173,7 +263,7 @@
 
     .station-item.active {
       border-color: var(--accent);
-      background: rgba(56, 189, 248, 0.12);
+      background: var(--active-bg);
     }
 
     .station-info {
@@ -193,11 +283,18 @@
     }
   </style>
 </head>
-<body>
+<body data-theme="dark">
   <div class="app">
     <header>
       <h1>📻 ວິທະຍຸອອນລາຍ</h1>
-      <div id="statusBadge" class="status-badge">ພ້ອມໃຊ້ງານ</div>
+      <div class="header-actions">
+        <div class="theme-switcher" role="group" aria-label="ເລືອກທີມ">
+          <button type="button" class="theme-btn active" data-theme-value="dark">ມືດ</button>
+          <button type="button" class="theme-btn" data-theme-value="light">ສະຫວ່າງ</button>
+          <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
+        </div>
+        <div id="statusBadge" class="status-badge">ພ້ອມໃຊ້ງານ</div>
+      </div>
     </header>
 
     <section class="now-playing">
@@ -225,6 +322,7 @@
 
   <script>
     const STORAGE_KEY = "online_radio_stations_v1";
+    const THEME_KEY = "online_radio_theme_v1";
 
     // ລາຍການສະຖານີຕົວຢ່າງ
     const defaultStations = [
@@ -259,8 +357,31 @@
     const stationListEl = document.getElementById("stationList");
     const currentTitleEl = document.getElementById("currentTitle");
     const statusBadgeEl = document.getElementById("statusBadge");
+    const themeButtons = document.querySelectorAll(".theme-btn");
 
     audio.volume = parseFloat(volumeSlider.value);
+
+    function applyTheme(theme) {
+      const validThemes = ["dark", "light", "neon"];
+      const selectedTheme = validThemes.includes(theme) ? theme : "dark";
+      document.body.setAttribute("data-theme", selectedTheme);
+
+      themeButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.themeValue === selectedTheme);
+      });
+
+      try {
+        localStorage.setItem(THEME_KEY, selectedTheme);
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກທີມໄດ້:", e);
+      }
+    }
+
+    themeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyTheme(btn.dataset.themeValue);
+      });
+    });
 
     function loadStations() {
       try {
@@ -365,6 +486,8 @@
         .replace(/"/g, "&quot;");
     }
 
+    const savedTheme = localStorage.getItem(THEME_KEY);
+    applyTheme(savedTheme || "dark");
     renderStations();
   </script>
 </body>
