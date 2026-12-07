@@ -95,13 +95,6 @@
       font-weight: 700;
     }
 
-    .station-meta .sub {
-      font-size: 0.88rem;
-      color: var(--muted);
-      margin-top: 2px;
-      word-break: break-all;
-    }
-
     .controls {
       display: flex;
       align-items: center;
@@ -133,26 +126,6 @@
       background: #7dd3fc;
     }
 
-    .btn-add {
-      background: var(--accent-dark);
-      color: #fff;
-    }
-
-    .btn-add:hover {
-      background: #0369a1;
-    }
-
-    .btn-del {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-    }
-
-    .btn-del:hover {
-      background: rgba(239, 68, 68, 0.3);
-    }
-
     .volume-box {
       display: flex;
       align-items: center;
@@ -177,8 +150,7 @@
     .station-list {
       display: grid;
       gap: 10px;
-      margin-bottom: 24px;
-      max-height: 290px;
+      max-height: 340px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -219,40 +191,6 @@
       color: var(--muted);
       margin-top: 2px;
     }
-
-    .add-form {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      background: rgba(15, 23, 42, 0.55);
-      padding: 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .add-form input {
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .add-form input:focus {
-      border-color: var(--accent);
-    }
-
-    .add-form .full {
-      grid-column: 1 / -1;
-    }
-
-    @media (max-width: 540px) {
-      .add-form {
-        grid-template-columns: 1fr;
-      }
-    }
   </style>
 </head>
 <body>
@@ -266,7 +204,6 @@
       <div class="station-meta">
         <div class="label">ກຳລັງເລືອກສະຖານີ</div>
         <div id="currentTitle" class="title">ຍັງບໍ່ໄດ້ເລືອກສະຖານີ</div>
-        <div id="currentUrl" class="sub">ເລືອກສະຖານີດ້ານລຸ່ມ ຫຼື ເພີ່ມ URL Stream ໃໝ່</div>
       </div>
 
       <div class="controls">
@@ -283,21 +220,13 @@
     <h2 class="section-title">ລາຍການສະຖານີ</h2>
     <div id="stationList" class="station-list"></div>
 
-    <h2 class="section-title">ເພີ່ມສະຖານີວິທະຍຸໃໝ່</h2>
-    <form id="addStationForm" class="add-form">
-      <input type="text" id="stationName" placeholder="ຊື່ສະຖານີ (ເຊັ່ນ: Lofi Chill)" required />
-      <input type="text" id="stationGenre" placeholder="ປະເພດ / ໝວດ (ເຊັ່ນ: Music)" />
-      <input type="url" id="stationUrl" class="full" placeholder="ລິ້ງ Stream (https://... .mp3 / .aac)" required />
-      <button type="submit" class="btn-add full">+ ເພີ່ມເຂົ້າລາຍການ</button>
-    </form>
-
     <audio id="audioPlayer" preload="none"></audio>
   </div>
 
   <script>
     const STORAGE_KEY = "online_radio_stations_v1";
 
-    // ລາຍການສະຖານີຕົວຢ່າງ (ສາມາດປ່ຽນ ຫຼື ລຶບໄດ້)
+    // ລາຍການສະຖານີຕົວຢ່າງ
     const defaultStations = [
       {
         id: "st-1",
@@ -329,9 +258,7 @@
     const volumeText = document.getElementById("volumeText");
     const stationListEl = document.getElementById("stationList");
     const currentTitleEl = document.getElementById("currentTitle");
-    const currentUrlEl = document.getElementById("currentUrl");
     const statusBadgeEl = document.getElementById("statusBadge");
-    const addForm = document.getElementById("addStationForm");
 
     audio.volume = parseFloat(volumeSlider.value);
 
@@ -346,10 +273,6 @@
         console.warn("ບໍ່ສາມາດໂຫຼດຂໍ້ມູນຈາກ localStorage:", e);
       }
       return [...defaultStations];
-    }
-
-    function saveStations() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(stations));
     }
 
     function setStatus(text, isLive = false) {
@@ -372,17 +295,7 @@
         `;
         info.addEventListener("click", () => selectAndPlay(station));
 
-        const delBtn = document.createElement("button");
-        delBtn.className = "btn-del";
-        delBtn.textContent = "ລຶບ";
-        delBtn.title = "ລຶບສະຖານີ";
-        delBtn.addEventListener("click", (e) => {
-          e.stopPropagation();
-          deleteStation(station.id);
-        });
-
         item.appendChild(info);
-        item.appendChild(delBtn);
         stationListEl.appendChild(item);
       });
     }
@@ -390,7 +303,6 @@
     function selectAndPlay(station) {
       currentStation = station;
       currentTitleEl.textContent = station.name;
-      currentUrlEl.textContent = station.url;
       playBtn.disabled = false;
       renderStations();
 
@@ -423,24 +335,6 @@
       setStatus("ຢຸດຊົ່ວຄາວ", false);
     }
 
-    function deleteStation(id) {
-      stations = stations.filter((s) => s.id !== id);
-      saveStations();
-
-      if (currentStation?.id === id) {
-        audio.pause();
-        audio.src = "";
-        currentStation = null;
-        isPlaying = false;
-        playBtn.disabled = true;
-        playBtn.textContent = "▶ ຫຼິ້ນ";
-        currentTitleEl.textContent = "ຍັງບໍ່ໄດ້ເລືອກສະຖານີ";
-        currentUrlEl.textContent = "ເລືອກສະຖານີດ້ານລຸ່ມ ຫຼື ເພີ່ມ URL Stream ໃໝ່";
-        setStatus("ພ້ອມໃຊ້ງານ", false);
-      }
-      renderStations();
-    }
-
     playBtn.addEventListener("click", () => {
       if (!currentStation) return;
       if (isPlaying) {
@@ -461,28 +355,6 @@
       isPlaying = false;
       playBtn.textContent = "▶ ຫຼິ້ນ";
       setStatus("ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream", false);
-    });
-
-    addForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const nameInput = document.getElementById("stationName");
-      const genreInput = document.getElementById("stationGenre");
-      const urlInput = document.getElementById("stationUrl");
-
-      const newStation = {
-        id: "st-" + Date.now(),
-        name: nameInput.value.trim(),
-        genre: genreInput.value.trim() || "Custom Stream",
-        url: urlInput.value.trim()
-      };
-
-      stations.push(newStation);
-      saveStations();
-      renderStations();
-
-      nameInput.value = "";
-      genreInput.value = "";
-      urlInput.value = "";
     });
 
     function escapeHtml(str) {
