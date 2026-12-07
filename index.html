@@ -216,6 +216,18 @@
       background: var(--accent-hover);
     }
 
+    .btn-refresh {
+      background: var(--badge-bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    .btn-refresh:not(:disabled):hover {
+      background: var(--card-hover);
+    }
+
     .volume-box {
       display: flex;
       align-items: center;
@@ -231,9 +243,16 @@
       accent-color: var(--accent);
     }
 
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
     .section-title {
       font-size: 1rem;
-      margin-bottom: 12px;
       color: var(--section-text);
     }
 
@@ -281,6 +300,14 @@
       color: var(--muted);
       margin-top: 2px;
     }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 12px;
+      background: var(--card);
+      border-radius: 12px;
+    }
   </style>
 </head>
 <body data-theme="dark">
@@ -293,7 +320,7 @@
           <button type="button" class="theme-btn" data-theme-value="light">ສະຫວ່າງ</button>
           <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
         </div>
-        <div id="statusBadge" class="status-badge">ພ້ອມໃຊ້ງານ</div>
+        <div id="statusBadge" class="status-badge">ກຳລັງໂຫຼດ...</div>
       </div>
     </header>
 
@@ -304,7 +331,7 @@
       </div>
 
       <div class="controls">
-        <button id="playBtn" class="btn-play" disabled>▶ ຫຼິ້ນ</button>
+        <button id="playBtn" type="button" class="btn-play" disabled>▶ ຫຼິ້ນ</button>
 
         <div class="volume-box">
           <span>🔊</span>
@@ -314,44 +341,27 @@
       </div>
     </section>
 
-    <h2 class="section-title">ລາຍການສະຖານີ</h2>
+    <div class="section-header">
+      <h2 class="section-title">ລາຍການສະຖານີ</h2>
+      <button id="refreshBtn" type="button" class="btn-refresh">ຣີເຟຣຊ</button>
+    </div>
     <div id="stationList" class="station-list"></div>
 
     <audio id="audioPlayer" preload="none"></audio>
   </div>
 
   <script>
-    const STORAGE_KEY = "online_radio_stations_v1";
+    const API_BASE_URL = "https://multi-app-api.saisathomevongvilay.workers.dev";
+    const APP_NAME = "radio";
     const THEME_KEY = "online_radio_theme_v1";
 
-    // ລາຍການສະຖານີຕົວຢ່າງ
-    const defaultStations = [
-      {
-        id: "st-1",
-        name: "SomaFM - Groove Salad",
-        genre: "Ambient / Downtempo",
-        url: "https://ice1.somafm.com/groovesalad-128-mp3"
-      },
-      {
-        id: "st-2",
-        name: "SomaFM - Drone Zone",
-        genre: "Deep / Atmospheric",
-        url: "https://ice1.somafm.com/dronezone-128-mp3"
-      },
-      {
-        id: "st-3",
-        name: "SomaFM - Lush",
-        genre: "Chill / Vocal",
-        url: "https://ice1.somafm.com/lush-128-mp3"
-      }
-    ];
-
-    let stations = loadStations();
+    let stations = [];
     let currentStation = null;
     let isPlaying = false;
 
     const audio = document.getElementById("audioPlayer");
     const playBtn = document.getElementById("playBtn");
+    const refreshBtn = document.getElementById("refreshBtn");
     const volumeSlider = document.getElementById("volumeSlider");
     const volumeText = document.getElementById("volumeText");
     const stationListEl = document.getElementById("stationList");
@@ -383,17 +393,22 @@
       });
     });
 
-    function loadStations() {
+    function isSafeStreamUrl(rawUrl) {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (e) {
-        console.warn("ບໍ່ສາມາດໂຫຼດຂໍ້ມູນຈາກ localStorage:", e);
+        const parsed = new URL(rawUrl);
+        return parsed.protocol === "https:" || parsed.protocol === "http:";
+      } catch {
+        return false;
       }
-      return [...defaultStations];
+    }
+
+    function normalizeStation(raw) {
+      return {
+        id: String(raw?.id ?? ""),
+        name: String(raw?.title ?? raw?.name ?? "").trim(),
+        genre: String(raw?.genre ?? "General").trim() || "General",
+        url: String(raw?.detail ?? raw?.url ?? "").trim(),
+      };
     }
 
     function setStatus(text, isLive = false) {
@@ -401,27 +416,87 @@
       statusBadgeEl.classList.toggle("live", isLive);
     }
 
-    function renderStations() {
-      stationListEl.innerHTML = "";
+    function stopCurrentAudio() {
+      audio.pause();
+      audio.src = "";
+      currentStation = null;
+      isPlaying = false;
+      playBtn.disabled = true;
+      playBtn.textContent = "▶ ຫຼິ້ນ";
+      currentTitleEl.textContent = "ຍັງບໍ່ໄດ້ເລືອກສະຖານີ";
+    }
 
-      stations.forEach((station) => {
+    async function loadStationsFromApi() {
+      setStatus("ກຳລັງໂຫຼດ...", false);
+      try {
+        const url = `${API_BASE_URL}/api/items?app=${encodeURIComponent(APP_NAME)}`;
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || `HTTP ${res.status}`);
+        }
+
+        const list = Array.isArray(data.items) ? data.items : [];
+        stations = list
+          .map(normalizeStation)
+          .filter((s) => s.id && s.name && isSafeStreamUrl(s.url));
+
+        if (currentStation && !stations.some((s) => s.id === currentStation.id)) {
+          stopCurrentAudio();
+        }
+
+        renderStations();
+        setStatus(isPlaying ? "● ກຳລັງຫຼິ້ນສົດ" : `ພ້ອມໃຊ້ງານ (${stations.length})`, isPlaying);
+      } catch (err) {
+        console.error(err);
+        stations = [];
+        renderStations("ໂຫຼດລາຍການສະຖານີຈາກ API ບໍ່ສຳເລັດ");
+        setStatus("ໂຫຼດບໍ່ສຳເລັດ", false);
+      }
+    }
+
+    function renderStations(emptyMessage = "ຍັງບໍ່ມີສະຖານີວິທະຍຸໃນ API") {
+      stationListEl.replaceChildren();
+
+      if (stations.length === 0) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "empty-msg";
+        emptyEl.textContent = emptyMessage;
+        stationListEl.appendChild(emptyEl);
+        return;
+      }
+
+      const fragment = document.createDocumentFragment();
+      for (const station of stations) {
         const item = document.createElement("div");
         item.className = "station-item" + (currentStation?.id === station.id ? " active" : "");
 
         const info = document.createElement("div");
         info.className = "station-info";
-        info.innerHTML = `
-          <div class="station-name">${escapeHtml(station.name)}</div>
-          <div class="station-genre">${escapeHtml(station.genre || "General")}</div>
-        `;
+
+        const nameEl = document.createElement("div");
+        nameEl.className = "station-name";
+        nameEl.textContent = station.name;
+
+        const genreEl = document.createElement("div");
+        genreEl.className = "station-genre";
+        genreEl.textContent = station.genre;
+
+        info.append(nameEl, genreEl);
         info.addEventListener("click", () => selectAndPlay(station));
 
         item.appendChild(info);
-        stationListEl.appendChild(item);
-      });
+        fragment.appendChild(item);
+      }
+
+      stationListEl.appendChild(fragment);
     }
 
     function selectAndPlay(station) {
+      if (!isSafeStreamUrl(station.url)) {
+        setStatus("URL Stream ບໍ່ຖືກຕ້ອງ", false);
+        return;
+      }
       currentStation = station;
       currentTitleEl.textContent = station.name;
       playBtn.disabled = false;
@@ -466,6 +541,8 @@
       }
     });
 
+    refreshBtn.addEventListener("click", loadStationsFromApi);
+
     volumeSlider.addEventListener("input", () => {
       const vol = parseFloat(volumeSlider.value);
       audio.volume = vol;
@@ -478,17 +555,9 @@
       setStatus("ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream", false);
     });
 
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
-
     const savedTheme = localStorage.getItem(THEME_KEY);
     applyTheme(savedTheme || "dark");
-    renderStations();
+    loadStationsFromApi();
   </script>
 </body>
 </html>
