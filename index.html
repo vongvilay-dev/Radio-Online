@@ -1083,6 +1083,7 @@
     </div>
   </div>
 
+  <script src="./i18n.js"></script>
   <script>
     const API_BASE_URL = "https://multi-app-api.saisathomevongvilay.workers.dev";
     const APP_NAME = "radio";
@@ -1142,7 +1143,7 @@
       "--shadow"
     ];
 
-    const I18N = {
+    const FALLBACK_I18N = {
       lo: {
         pageTitle: "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio)",
         heading: "📻 ວິທະຍຸອອນລາຍ",
@@ -1203,243 +1204,14 @@
         terms: "ເງື່ອນໄຂການບໍລິການ",
         close: "ປິດ",
         docs: {
-          about: [
-            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບ EQ 3 ແຖບ + 8 ຕົວເລືອກ, ການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ລາຍການໂປດ, ການຄົ້ນຫາ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
-            "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
-          ],
-          privacy: [
-            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. EQ, ທີມທີ່ສ້າງຈາກຮູບ, ພາສາ, ລາຍການໂປດ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
-            "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
-          ],
-          terms: [
-            "ການບໍລິການນີ້ມີໄວ້ເພື່ອຄວາມບັນເທີງ ແລະ ການຮັບຟັງຂ່າວສານ. ຄວາມພ້ອມໃຊ້ງານ ແລະ ຄຸນນະພາບສຽງຂຶ້ນກັບເຈົ້າຂອງສະຖານີ ແລະ ເຄືອຂ່າຍອິນເຕີເນັດ.",
-            "ກະລຸນາໃຊ້ງານຢ່າງເໝາະສົມ ແລະ ເຄົາລົບລິຂະສິດຂອງຜູ້ໃຫ້ບໍລິການສາຍສົ່ງ."
-          ]
-        }
-      },
-      th: {
-        pageTitle: "แอปฟังวิทยุออนไลน์ (Online Radio)",
-        heading: "📻 วิทยุออนไลน์",
-        settings: "การตั้งค่า",
-        langGroup: "ภาษา",
-        themeGroup: "ธีม",
-        wallpaperGroup: "สร้างธีมจากรูป (แกลเลอรี)",
-        pickWallpaper: "🖼️ เลือกรูป",
-        clearWallpaper: "✕ ล้างธีมรูป",
-        wallpaperNone: "ยังไม่มีธีมจากรูป",
-        wallpaperSaved: "สร้างและบันทึกธีมจากรูปแล้ว",
-        wallpaperSessionOnly: "ใช้ธีมรูปในเซสชันนี้ (ไฟล์ใหญ่เกินบันทึกถาวร)",
-        wallpaperInvalid: "กรุณาเลือกไฟล์รูปภาพ",
-        viewGroup: "มุมมองรายการ",
-        themeDark: "มืด",
-        themeLight: "สว่าง",
-        themeNeon: "นีออน",
-        themePhoto: "🎨 ธีมจากรูป",
-        nowLabel: "กำลังเลือกสถานี",
-        noStation: "ยังไม่ได้เลือกสถานี",
-        vizCaption: "✨ แสงสีตามเสียง",
-        vizLiveAudio: "✨ เสียงจริง (Analyser)",
-        vizAmbient: "✨ โหมดสำรอง (CORS)",
-        eqTitle: "🎛️ EQ 3 แถบ",
-        eqOn: "ON",
-        eqOff: "OFF",
-        eqReset: "Reset",
-        play: "▶ เล่น",
-        pause: "⏸ หยุด",
-        listTitle: "รายการสถานี",
-        searchPlaceholder: "ค้นหาชื่อสถานี หรือหมวดหมู่...",
-        viewList: "☰ แถว",
-        viewGrid: "⊞ ไอคอน",
-        sortRecent: "🕒 ฟังล่าสุด",
-        sortDefault: "↕ ค่าเริ่มต้น",
-        allGenres: "ทั้งหมด",
-        favoritesGenre: "⭐ โปรด",
-        recentBadge: "ฟังล่าสุด",
-        addFav: "เพิ่มในรายการโปรด",
-        removeFav: "นำออกจากรายการโปรด",
-        refresh: "รีเฟรช",
-        loading: "กำลังโหลด...",
-        connecting: "กำลังเชื่อมต่อ...",
-        live: "● กำลังเล่นสด",
-        paused: "หยุดชั่วคราว",
-        ready: (n) => `พร้อมใช้งาน (${n})`,
-        loadFailed: "โหลดไม่สำเร็จ",
-        loadFailedMsg: "โหลดรายการสถานีจาก API ไม่สำเร็จ",
-        emptyList: "ยังไม่มีสถานีวิทยุใน API",
-        emptyGenre: "ไม่มีสถานีในหมวดหมู่นี้",
-        emptyFavorites: "ยังไม่มีสถานีในรายการโปรด",
-        emptySearch: "ไม่พบสถานีที่ตรงกับการค้นหา",
-        invalidUrl: "URL Stream ไม่ถูกต้อง",
-        playError: "เล่นไม่ได้ (ตรวจสอบ URL / CORS)",
-        streamError: "เกิดข้อผิดพลาดในการโหลด Stream",
-        about: "เกี่ยวกับเรา",
-        privacy: "ความเป็นส่วนตัว",
-        terms: "เงื่อนไขการบริการ",
-        close: "ปิด",
-        docs: {
-          about: [
-            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับ EQ 3 แถบ + 8 พรีเซ็ต การสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี จอแสงสีเต้นตามเสียง รายการโปรด การค้นหา ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
-            "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
-          ],
-          privacy: [
-            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง EQ ธีมจากรูป ภาษา รายการโปรด โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
-            "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
-          ],
-          terms: [
-            "บริการนี้มีไว้เพื่อความบันเทิงและการรับฟังข่าวสาร ความพร้อมใช้งานและคุณภาพเสียงขึ้นอยู่กับเจ้าของสถานีและเครือข่ายอินเทอร์เน็ต",
-            "โปรดใช้งานอย่างเหมาะสมและเคารพลิขสิทธิ์ของผู้ให้บริการสตรีม"
-          ]
-        }
-      },
-      en: {
-        pageTitle: "Online Radio App",
-        heading: "📻 Online Radio",
-        settings: "Settings",
-        langGroup: "Language",
-        themeGroup: "Theme",
-        wallpaperGroup: "Photo Theme (Gallery)",
-        pickWallpaper: "🖼️ Choose Photo",
-        clearWallpaper: "✕ Clear Photo",
-        wallpaperNone: "No photo theme yet",
-        wallpaperSaved: "Photo theme generated & saved",
-        wallpaperSessionOnly: "Active for this session (too large to save)",
-        wallpaperInvalid: "Please select an image file",
-        viewGroup: "List View",
-        themeDark: "Dark",
-        themeLight: "Light",
-        themeNeon: "Neon",
-        themePhoto: "🎨 Photo Theme",
-        nowLabel: "Now Selected",
-        noStation: "No station selected",
-        vizCaption: "✨ Audio Visualizer",
-        vizLiveAudio: "✨ Live Audio (Analyser)",
-        vizAmbient: "✨ Fallback (CORS)",
-        eqTitle: "🎛️ 3-Band EQ",
-        eqOn: "ON",
-        eqOff: "OFF",
-        eqReset: "Reset",
-        play: "▶ Play",
-        pause: "⏸ Pause",
-        listTitle: "Station List",
-        searchPlaceholder: "Search station name or genre...",
-        viewList: "☰ List",
-        viewGrid: "⊞ Icons",
-        sortRecent: "🕒 Recent",
-        sortDefault: "↕ Default",
-        allGenres: "All",
-        favoritesGenre: "⭐ Favorites",
-        recentBadge: "Recent",
-        addFav: "Add to favorites",
-        removeFav: "Remove from favorites",
-        refresh: "Refresh",
-        loading: "Loading...",
-        connecting: "Connecting...",
-        live: "● Live",
-        paused: "Paused",
-        ready: (n) => `Ready (${n})`,
-        loadFailed: "Load failed",
-        loadFailedMsg: "Failed to load stations from API",
-        emptyList: "No radio stations in API yet",
-        emptyGenre: "No stations in this genre",
-        emptyFavorites: "No favorite stations yet",
-        emptySearch: "No stations match your search",
-        invalidUrl: "Invalid stream URL",
-        playError: "Cannot play (check URL / CORS)",
-        streamError: "Error loading stream",
-        about: "About Us",
-        privacy: "Privacy",
-        terms: "Terms of Service",
-        close: "Close",
-        docs: {
-          about: [
-            "Online Radio supports a 3-band EQ + 8 presets, generating a full color theme from a gallery photo, reactive visualizer, favorites, search, dark/light/neon themes, lock screen media controls, and 4 languages.",
-            "Station metadata and stream URLs are provided by external sources."
-          ],
-          privacy: [
-            "This app does not collect personal accounts on its own server. EQ, generated photo theme, language, favorites, sort mode, and recently played stations are stored locally in localStorage.",
-            "Playing a station connects directly to that broadcaster's stream URL."
-          ],
-          terms: [
-            "Provided for informational and entertainment listening. Uptime and audio quality depend on third-party broadcasters and your network connection.",
-            "Please use responsibly and respect stream providers' rights."
-          ]
-        }
-      },
-      vi: {
-        pageTitle: "Ứng dụng Nghe Radio Trực tuyến",
-        heading: "📻 Radio Trực tuyến",
-        settings: "Cài đặt",
-        langGroup: "Ngôn ngữ",
-        themeGroup: "Giao diện",
-        wallpaperGroup: "Giao diện từ ảnh (Thư viện)",
-        pickWallpaper: "🖼️ Chọn ảnh",
-        clearWallpaper: "✕ Xóa giao diện ảnh",
-        wallpaperNone: "Chưa có giao diện từ ảnh",
-        wallpaperSaved: "Đã tạo và lưu giao diện từ ảnh",
-        wallpaperSessionOnly: "Dùng trong phiên này (ảnh quá lớn để lưu)",
-        wallpaperInvalid: "Vui lòng chọn tệp hình ảnh",
-        viewGroup: "Chế độ hiển thị",
-        themeDark: "Tối",
-        themeLight: "Sáng",
-        themeNeon: "Neon",
-        themePhoto: "🎨 Giao diện ảnh",
-        nowLabel: "Đang chọn đài",
-        noStation: "Chưa chọn đài",
-        vizCaption: "✨ Hiệu ứng ánh sáng",
-        vizLiveAudio: "✨ Âm thanh thật (Analyser)",
-        vizAmbient: "✨ Dự phòng (CORS)",
-        eqTitle: "🎛️ EQ 3 băng tần",
-        eqOn: "ON",
-        eqOff: "OFF",
-        eqReset: "Reset",
-        play: "▶ Phát",
-        pause: "⏸ Dừng",
-        listTitle: "Danh sách đài",
-        searchPlaceholder: "Tìm tên đài hoặc thể loại...",
-        viewList: "☰ Hàng",
-        viewGrid: "⊞ Biểu tượng",
-        sortRecent: "🕒 Nghe gần đây",
-        sortDefault: "↕ Mặc định",
-        allGenres: "Tất cả",
-        favoritesGenre: "⭐ Yêu thích",
-        recentBadge: "Gần đây",
-        addFav: "Thêm vào yêu thích",
-        removeFav: "Xóa khỏi yêu thích",
-        refresh: "Làm mới",
-        loading: "Đang tải...",
-        connecting: "Đang kết nối...",
-        live: "● Đang phát trực tiếp",
-        paused: "Tạm dừng",
-        ready: (n) => `Sẵn sàng (${n})`,
-        loadFailed: "Tải thất bại",
-        loadFailedMsg: "Không thể tải danh sách đài từ API",
-        emptyList: "Chưa có đài radio nào trong API",
-        emptyGenre: "Không có đài nào trong thể loại này",
-        emptyFavorites: "Chưa có đài yêu thích nào",
-        emptySearch: "Không tìm thấy đài phù hợp",
-        invalidUrl: "URL Stream không hợp lệ",
-        playError: "Không thể phát (kiểm tra URL / CORS)",
-        streamError: "Lỗi khi tải Stream",
-        about: "Về chúng tôi",
-        privacy: "Quyền riêng tư",
-        terms: "Điều khoản dịch vụ",
-        close: "Đóng",
-        docs: {
-          about: [
-            "Radio Trực tuyến hỗ trợ EQ 3 băng tần + 8 chế độ cài sẵn, tạo bộ màu giao diện tự động từ ảnh thư viện, hiệu ứng ánh sáng theo nhạc, yêu thích, tìm kiếm, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
-            "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
-          ],
-          privacy: [
-            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. EQ, giao diện ảnh, ngôn ngữ, yêu thích, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
-            "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
-          ],
-          terms: [
-            "Dịch vụ phục vụ mục đích giải trí và thông tin. Tính khả dụng và chất lượng âm thanh phụ thuộc vào nhà đài và mạng internet.",
-            "Vui lòng sử dụng hợp lý và tôn trọng bản quyền của bên cung cấp luồng."
-          ]
+          about: ["ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio)."],
+          privacy: ["ຂໍ້ມູນການຕັ້ງຄ່າຖືກເກັບໄວ້ໃນ localStorage."],
+          terms: ["ໃຊ້ງານເພື່ອຄວາມບັນເທີງ ແລະ ຂ່າວສານ."]
         }
       }
     };
+
+    const I18N = window.RADIO_I18N || FALLBACK_I18N;
 
     let currentLang = "lo";
     let statusKey = "loading";
@@ -1539,6 +1311,14 @@
     let mediaSourceCreated = false;
     let liveAnalyserActive = false;
     let vizTime = 0;
+
+    function t(key) {
+      if (typeof window.getRadioText === "function") {
+        return window.getRadioText(currentLang, key);
+      }
+      const dict = I18N[currentLang] || I18N.lo;
+      return dict[key] ?? I18N.lo[key] ?? key;
+    }
 
     function formatDb(val) {
       const n = Number(val) || 0;
@@ -1918,11 +1698,6 @@
         closeInfoModal();
       }
     });
-
-    function t(key) {
-      const dict = I18N[currentLang] || I18N.lo;
-      return dict[key] ?? I18N.lo[key] ?? key;
-    }
 
     function rgbToHex(r, g, b) {
       return (
