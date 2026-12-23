@@ -7,7 +7,9 @@
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #0f172a, #1e1b4b);
-      --app-bg: rgba(30, 41, 59, 0.92);
+      --bg-image: none;
+      --bg-overlay: rgba(15, 23, 42, 0.55);
+      --app-bg: rgba(30, 41, 59, 0.86);
       --app-border: rgba(255, 255, 255, 0.08);
       --now-bg: rgba(15, 23, 42, 0.75);
       --now-border: rgba(255, 255, 255, 0.07);
@@ -17,6 +19,7 @@
       --card-hover: #334155;
       --active-bg: rgba(56, 189, 248, 0.14);
       --accent: #38bdf8;
+      --accent-2: #818cf8;
       --accent-hover: #7dd3fc;
       --play-text: #082f49;
       --text: #f8fafc;
@@ -30,7 +33,8 @@
 
     body[data-theme="light"] {
       --bg-gradient: linear-gradient(135deg, #e0f2fe, #f8fafc);
-      --app-bg: rgba(255, 255, 255, 0.94);
+      --bg-overlay: rgba(248, 250, 252, 0.45);
+      --app-bg: rgba(255, 255, 255, 0.88);
       --app-border: rgba(15, 23, 42, 0.08);
       --now-bg: #f1f5f9;
       --now-border: rgba(15, 23, 42, 0.08);
@@ -40,6 +44,7 @@
       --card-hover: #e2e8f0;
       --active-bg: rgba(2, 132, 199, 0.12);
       --accent: #0284c7;
+      --accent-2: #6366f1;
       --accent-hover: #0369a1;
       --play-text: #ffffff;
       --text: #0f172a;
@@ -53,7 +58,8 @@
 
     body[data-theme="neon"] {
       --bg-gradient: linear-gradient(135deg, #120428, #2a0845);
-      --app-bg: rgba(29, 10, 56, 0.92);
+      --bg-overlay: rgba(18, 4, 40, 0.55);
+      --app-bg: rgba(29, 10, 56, 0.86);
       --app-border: rgba(244, 114, 182, 0.22);
       --now-bg: rgba(16, 5, 34, 0.82);
       --now-border: rgba(192, 132, 252, 0.18);
@@ -63,6 +69,7 @@
       --card-hover: #3b146e;
       --active-bg: rgba(244, 114, 182, 0.18);
       --accent: #f472b6;
+      --accent-2: #22d3ee;
       --accent-hover: #f9a8d4;
       --play-text: #25051b;
       --text: #fdf4ff;
@@ -82,6 +89,7 @@
     }
 
     body {
+      position: relative;
       background: var(--bg-gradient);
       color: var(--text);
       min-height: 100vh;
@@ -90,6 +98,27 @@
       padding: 24px 16px;
       overflow-x: hidden;
       transition: background 0.3s ease, color 0.25s ease;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: var(--bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    body.has-wallpaper::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: var(--bg-overlay);
+      z-index: -1;
+      pointer-events: none;
     }
 
     .app {
@@ -193,7 +222,8 @@
 
     .lang-switcher,
     .theme-switcher,
-    .view-switcher {
+    .view-switcher,
+    .wallpaper-actions {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       background: var(--badge-bg);
@@ -208,7 +238,8 @@
 
     .lang-btn,
     .theme-btn,
-    .view-btn {
+    .view-btn,
+    .wallpaper-btn {
       background: transparent;
       color: var(--muted);
       padding: 8px 8px;
@@ -220,7 +251,8 @@
 
     .lang-btn:hover,
     .theme-btn:hover,
-    .view-btn:hover {
+    .view-btn:hover,
+    .wallpaper-btn:hover {
       color: var(--text);
       background: var(--card-hover);
     }
@@ -230,6 +262,13 @@
     .view-btn.active {
       background: var(--accent);
       color: var(--play-text);
+    }
+
+    .wallpaper-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.4;
     }
 
     .status-badge {
@@ -253,7 +292,7 @@
       margin-bottom: 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       transition: background 0.25s ease, border-color 0.25s ease;
     }
 
@@ -268,6 +307,56 @@
     .station-meta .title {
       font-size: 1.25rem;
       font-weight: 700;
+    }
+
+    .visualizer-box {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(2, 6, 23, 0.35);
+      border: 1px solid var(--now-border);
+      padding: 8px 10px 6px;
+    }
+
+    .visualizer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .visualizer-modes {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .viz-mode-btn {
+      background: var(--badge-bg);
+      color: var(--muted);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    .viz-mode-btn:hover {
+      color: var(--text);
+      background: var(--card-hover);
+    }
+
+    .viz-mode-btn.active {
+      background: var(--accent);
+      color: var(--play-text);
+    }
+
+    #visualizerCanvas {
+      display: block;
+      width: 100%;
+      height: 76px;
+      border-radius: 8px;
     }
 
     .controls {
@@ -647,6 +736,16 @@
             </div>
 
             <div>
+              <div id="wallpaperGroupTitle" class="settings-group-title">ຮູບພື້ນຫຼັງ / Gallery</div>
+              <div class="wallpaper-actions">
+                <button id="pickWallpaperBtn" type="button" class="wallpaper-btn">🖼️ ເລືອກຮູບ</button>
+                <button id="clearWallpaperBtn" type="button" class="wallpaper-btn">✕ ລ້າງຮູບ</button>
+              </div>
+              <input id="wallpaperInput" type="file" accept="image/*" hidden />
+              <div id="wallpaperNote" class="wallpaper-note"></div>
+            </div>
+
+            <div>
               <div id="viewGroupTitle" class="settings-group-title">ມຸມມອງລາຍການ / View</div>
               <div class="view-switcher" role="group" aria-label="Station view">
                 <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
@@ -664,6 +763,18 @@
       <div class="station-meta">
         <div id="nowLabel" class="label">ກຳລັງເລືອກສະຖານີ</div>
         <div id="currentTitle" class="title">ຍັງບໍ່ໄດ້ເລືອກສະຖານີ</div>
+      </div>
+
+      <div class="visualizer-box">
+        <div class="visualizer-top">
+          <span id="vizCaption">✨ ແສງສີຕາມສຽງ</span>
+          <div class="visualizer-modes" role="group" aria-label="Visualizer style">
+            <button type="button" class="viz-mode-btn active" data-viz-mode="bars">Bars</button>
+            <button type="button" class="viz-mode-btn" data-viz-mode="wave">Wave</button>
+            <button type="button" class="viz-mode-btn" data-viz-mode="orb">Orb</button>
+          </div>
+        </div>
+        <canvas id="visualizerCanvas" height="76"></canvas>
       </div>
 
       <div class="controls">
@@ -694,7 +805,7 @@
       <button type="button" class="info-link" data-info-doc="terms" id="termsLink">ເງື່ອນໄຂການບໍລິການ</button>
     </footer>
 
-    <audio id="audioPlayer" preload="none"></audio>
+    <audio id="audioPlayer" preload="none" crossorigin="anonymous"></audio>
   </div>
 
   <div id="infoModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
@@ -715,6 +826,8 @@
     const RECENT_KEY = "online_radio_recent_v1";
     const SORT_KEY = "online_radio_sort_v1";
     const VIEW_KEY = "online_radio_view_v1";
+    const VIZ_KEY = "online_radio_viz_v1";
+    const WALLPAPER_PREFIX = "online_radio_wallpaper_v1_";
     const ALL_GENRE = "__all__";
 
     const I18N = {
@@ -724,12 +837,22 @@
         settings: "ການຕັ້ງຄ່າ",
         langGroup: "ພາສາ",
         themeGroup: "ທີມ",
+        wallpaperGroup: "ຮູບພື້ນຫຼັງ (ແກລີ)",
+        pickWallpaper: "🖼️ ເລືອກຮູບ",
+        clearWallpaper: "✕ ລ້າງຮູບ",
+        wallpaperNone: "ຍັງບໍ່ໄດ້ເລືອກຮູບພື້ນຫຼັງ",
+        wallpaperSaved: "ບັນທຶກຮູບພື້ນຫຼັງສຳເລັດ",
+        wallpaperSessionOnly: "ໃຊ້ຮູບໃນເຊດຊັນນີ້ (ຮູບໃຫຍ່ເກີນບັນທຶກຖາວອນ)",
+        wallpaperInvalid: "ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ",
         viewGroup: "ມຸມມອງລາຍການ",
         themeDark: "ມືດ",
         themeLight: "ສະຫວ່າງ",
         themeNeon: "ນີອອນ",
         nowLabel: "ກຳລັງເລືອກສະຖານີ",
         noStation: "ຍັງບໍ່ໄດ້ເລືອກສະຖານີ",
+        vizCaption: "✨ ແສງສີຕາມສຽງ",
+        vizLiveAudio: "✨ ສຽງຈິງ (Analyser)",
+        vizAmbient: "✨ ໂໝດສຳຮອງ (CORS)",
         play: "▶ ຫຼິ້ນ",
         pause: "⏸ ຢຸດ",
         listTitle: "ລາຍການສະຖານີ",
@@ -758,11 +881,11 @@
         close: "ປິດ",
         docs: {
           about: [
-            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ໃຫ້ບໍລິການເຂົ້າເຖິງສະຖານີວິທະຍຸສົດຜ່ານ API ໂດຍຮອງຮັບການກັ່ນຕອງຕາມໝວດໝູ່, ການຈັດລຽງຕາມການຟັງລ່າສຸດ, ການປ່ຽນທີມ, ແລະ 4 ພາສາ.",
+            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ໃຫ້ບໍລິການເຂົ້າເຖິງສະຖານີວິທະຍຸສົດຜ່ານ API ພ້ອມຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ເລືອກຮູບພື້ນຫຼັງຈາກແກລີ, ປ່ຽນທີມ, ແລະ 4 ພາສາ.",
             "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
           ],
           privacy: [
-            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ການຕັ້ງຄ່າພາສາ, ທີມ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດສະຖານີທີ່ຟັງລ່າສຸດຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
+            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ການຕັ້ງຄ່າພາສາ, ທີມ, ຮູບພື້ນຫຼັງ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດສະຖານີທີ່ຟັງລ່າສຸດຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
             "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
           ],
           terms: [
@@ -777,12 +900,22 @@
         settings: "การตั้งค่า",
         langGroup: "ภาษา",
         themeGroup: "ธีม",
+        wallpaperGroup: "รูปพื้นหลัง (แกลเลอรี)",
+        pickWallpaper: "🖼️ เลือกรูป",
+        clearWallpaper: "✕ ล้างรูป",
+        wallpaperNone: "ยังไม่ได้เลือกรูปพื้นหลัง",
+        wallpaperSaved: "บันทึกรูปพื้นหลังแล้ว",
+        wallpaperSessionOnly: "ใช้รูปในเซสชันนี้ (ไฟล์ใหญ่เกินบันทึกถาวร)",
+        wallpaperInvalid: "กรุณาเลือกไฟล์รูปภาพ",
         viewGroup: "มุมมองรายการ",
         themeDark: "มืด",
         themeLight: "สว่าง",
         themeNeon: "นีออน",
         nowLabel: "กำลังเลือกสถานี",
         noStation: "ยังไม่ได้เลือกสถานี",
+        vizCaption: "✨ แสงสีตามเสียง",
+        vizLiveAudio: "✨ เสียงจริง (Analyser)",
+        vizAmbient: "✨ โหมดสำรอง (CORS)",
         play: "▶ เล่น",
         pause: "⏸ หยุด",
         listTitle: "รายการสถานี",
@@ -811,11 +944,11 @@
         close: "ปิด",
         docs: {
           about: [
-            "แอปฟังวิทยุออนไลน์ (Online Radio) ให้บริการรับฟังสถานีวิทยุสดผ่าน API รองรับการกรองตามหมวดหมู่ การเรียงตามฟังล่าสุด การเปลี่ยนธีม และ 4 ภาษา",
+            "แอปฟังวิทยุออนไลน์ (Online Radio) ให้บริการรับฟังสถานีวิทยุสดผ่าน API พร้อมจอแสงสีเต้นตามเสียง เลือกรูปพื้นหลัง เปลี่ยนธีม และ 4 ภาษา",
             "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
           ],
           privacy: [
-            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง การตั้งค่าภาษา ธีม โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
+            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง การตั้งค่าภาษา ธีม รูปพื้นหลัง โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
             "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
           ],
           terms: [
@@ -830,12 +963,22 @@
         settings: "Settings",
         langGroup: "Language",
         themeGroup: "Theme",
+        wallpaperGroup: "Wallpaper (Gallery)",
+        pickWallpaper: "🖼️ Choose Photo",
+        clearWallpaper: "✕ Clear",
+        wallpaperNone: "No custom wallpaper selected",
+        wallpaperSaved: "Wallpaper saved for this theme",
+        wallpaperSessionOnly: "Active for this session (too large to save)",
+        wallpaperInvalid: "Please select an image file",
         viewGroup: "List View",
         themeDark: "Dark",
         themeLight: "Light",
         themeNeon: "Neon",
         nowLabel: "Now Selected",
         noStation: "No station selected",
+        vizCaption: "✨ Audio Visualizer",
+        vizLiveAudio: "✨ Live Audio (Analyser)",
+        vizAmbient: "✨ Fallback (CORS)",
         play: "▶ Play",
         pause: "⏸ Pause",
         listTitle: "Station List",
@@ -864,11 +1007,11 @@
         close: "Close",
         docs: {
           about: [
-            "Online Radio lets you browse and play live radio stations from an API with genre filtering, recent sorting, themes, and 4-language support.",
+            "Online Radio lets you browse and play live radio stations from an API with a reactive light visualizer, gallery wallpapers, themes, and 4-language support.",
             "Station metadata and stream URLs are provided by external sources."
           ],
           privacy: [
-            "This app does not collect personal accounts on its own server. Language, theme, sort mode, and recently played stations are stored locally in your browser/device localStorage.",
+            "This app does not collect personal accounts on its own server. Language, theme, wallpaper, sort mode, and recently played stations are stored locally in your browser/device localStorage.",
             "Playing a station connects directly to that broadcaster's stream URL."
           ],
           terms: [
@@ -883,12 +1026,22 @@
         settings: "Cài đặt",
         langGroup: "Ngôn ngữ",
         themeGroup: "Giao diện",
+        wallpaperGroup: "Ảnh nền (Thư viện)",
+        pickWallpaper: "🖼️ Chọn ảnh",
+        clearWallpaper: "✕ Xóa ảnh",
+        wallpaperNone: "Chưa chọn ảnh nền",
+        wallpaperSaved: "Đã lưu ảnh nền cho giao diện này",
+        wallpaperSessionOnly: "Dùng trong phiên này (ảnh quá lớn để lưu)",
+        wallpaperInvalid: "Vui lòng chọn tệp hình ảnh",
         viewGroup: "Chế độ hiển thị",
         themeDark: "Tối",
         themeLight: "Sáng",
         themeNeon: "Neon",
         nowLabel: "Đang chọn đài",
         noStation: "Chưa chọn đài",
+        vizCaption: "✨ Hiệu ứng ánh sáng",
+        vizLiveAudio: "✨ Âm thanh thật (Analyser)",
+        vizAmbient: "✨ Dự phòng (CORS)",
         play: "▶ Phát",
         pause: "⏸ Dừng",
         listTitle: "Danh sách đài",
@@ -917,11 +1070,11 @@
         close: "Đóng",
         docs: {
           about: [
-            "Radio Trực tuyến cho phép nghe các đài phát thanh qua API, hỗ trợ lọc theo thể loại, sắp xếp theo lần nghe gần đây, đổi giao diện và 4 ngôn ngữ.",
+            "Radio Trực tuyến cho phép nghe các đài phát thanh qua API, kèm hiệu ứng ánh sáng theo nhạc, ảnh nền thư viện, đổi giao diện và 4 ngôn ngữ.",
             "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
           ],
           privacy: [
-            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Ngôn ngữ, giao diện, chế độ sắp xếp và lịch sử nghe gần đây được lưu trong localStorage của thiết bị.",
+            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Ngôn ngữ, giao diện, ảnh nền, chế độ sắp xếp và lịch sử nghe gần đây được lưu trong localStorage của thiết bị.",
             "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
           ],
           terms: [
@@ -942,9 +1095,13 @@
     let selectedGenre = ALL_GENRE;
     let sortMode = "recent";
     let viewMode = "list";
+    let vizMode = "bars";
     let recentMap = {};
     let currentStation = null;
     let isPlaying = false;
+    let activeTheme = "dark";
+    let wallpaperNoteKey = "wallpaperNone";
+    const sessionWallpapers = {};
 
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
@@ -954,8 +1111,17 @@
     const settingsLabelEl = document.getElementById("settingsLabel");
     const langGroupTitleEl = document.getElementById("langGroupTitle");
     const themeGroupTitleEl = document.getElementById("themeGroupTitle");
+    const wallpaperGroupTitleEl = document.getElementById("wallpaperGroupTitle");
+    const pickWallpaperBtn = document.getElementById("pickWallpaperBtn");
+    const clearWallpaperBtn = document.getElementById("clearWallpaperBtn");
+    const wallpaperInput = document.getElementById("wallpaperInput");
+    const wallpaperNoteEl = document.getElementById("wallpaperNote");
     const viewGroupTitleEl = document.getElementById("viewGroupTitle");
     const nowLabelEl = document.getElementById("nowLabel");
+    const vizCaptionEl = document.getElementById("vizCaption");
+    const vizCanvas = document.getElementById("visualizerCanvas");
+    const vizCtx = vizCanvas.getContext("2d");
+    const vizModeButtons = document.querySelectorAll(".viz-mode-btn");
     const listTitleEl = document.getElementById("listTitle");
     const viewListBtn = document.getElementById("viewListBtn");
     const viewGridBtn = document.getElementById("viewGridBtn");
@@ -981,9 +1147,192 @@
 
     audio.volume = parseFloat(volumeSlider.value);
 
+    // Web Audio Visualizer state
+    let audioCtx = null;
+    let analyser = null;
+    let freqData = null;
+    let mediaSourceCreated = false;
+    let liveAnalyserActive = false;
+    let vizTime = 0;
+
+    function setupAudioAnalyser() {
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(() => {});
+        }
+        if (!mediaSourceCreated) {
+          const source = audioCtx.createMediaElementSource(audio);
+          analyser = audioCtx.createAnalyser();
+          analyser.fftSize = 128;
+          analyser.smoothingTimeConstant = 0.82;
+          source.connect(analyser);
+          analyser.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyser.frequencyBinCount);
+          mediaSourceCreated = true;
+        }
+        liveAnalyserActive = Boolean(analyser);
+      } catch {
+        liveAnalyserActive = false;
+      }
+      updateVizCaption();
+    }
+
+    function updateVizCaption() {
+      if (!isPlaying) {
+        vizCaptionEl.textContent = t("vizCaption");
+        return;
+      }
+      vizCaptionEl.textContent = liveAnalyserActive ? t("vizLiveAudio") : t("vizAmbient");
+    }
+
+    function applyVizMode(mode) {
+      vizMode = ["bars", "wave", "orb"].includes(mode) ? mode : "bars";
+      vizModeButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.vizMode === vizMode);
+      });
+      try {
+        localStorage.setItem(VIZ_KEY, vizMode);
+      } catch {}
+    }
+
+    vizModeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => applyVizMode(btn.dataset.vizMode));
+    });
+
+    function resizeVizCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = vizCanvas.getBoundingClientRect();
+      const width = Math.max(200, Math.floor(rect.width || 600));
+      const height = 76;
+      if (vizCanvas.width !== width * dpr || vizCanvas.height !== height * dpr) {
+        vizCanvas.width = width * dpr;
+        vizCanvas.height = height * dpr;
+      }
+      vizCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      return { width, height };
+    }
+
+    function sampleLevels(count) {
+      const out = new Array(count).fill(0);
+      let hasSignal = false;
+      if (isPlaying && liveAnalyserActive && analyser && freqData) {
+        analyser.getByteFrequencyData(freqData);
+        for (let i = 0; i < freqData.length; i++) {
+          if (freqData[i] > 2) {
+            hasSignal = true;
+            break;
+          }
+        }
+        if (hasSignal) {
+          for (let i = 0; i < count; i++) {
+            const idx = Math.min(freqData.length - 1, Math.floor((i / count) * freqData.length * 0.75));
+            out[i] = freqData[idx] / 255;
+          }
+          return out;
+        }
+      }
+
+      // Ambient fallback when stream blocks CORS or is paused
+      const amp = isPlaying ? 1 : 0.08;
+      const speed = isPlaying ? 0.085 : 0.02;
+      vizTime += speed;
+      for (let i = 0; i < count; i++) {
+        const wave1 = Math.sin(vizTime * 1.4 + i * 0.34) * 0.5 + 0.5;
+        const wave2 = Math.cos(vizTime * 0.9 - i * 0.19) * 0.5 + 0.5;
+        const pulse = Math.pow(wave1 * 0.65 + wave2 * 0.35, 1.3);
+        out[i] = Math.max(0.05, pulse * 0.85 * amp);
+      }
+      return out;
+    }
+
+    function drawVisualizer() {
+      const { width, height } = resizeVizCanvas();
+      vizCtx.clearRect(0, 0, width, height);
+
+      const styles = getComputedStyle(document.body);
+      const accent = styles.getPropertyValue("--accent").trim() || "#38bdf8";
+      const accent2 = styles.getPropertyValue("--accent-2").trim() || "#818cf8";
+      const success = styles.getPropertyValue("--success").trim() || "#22c55e";
+
+      if (vizMode === "bars") {
+        const barCount = 36;
+        const levels = sampleLevels(barCount);
+        const gap = 4;
+        const barWidth = Math.max(3, (width - gap * (barCount - 1)) / barCount);
+        const grad = vizCtx.createLinearGradient(0, height, 0, 0);
+        grad.addColorStop(0, accent2);
+        grad.addColorStop(0.65, accent);
+        grad.addColorStop(1, success);
+
+        for (let i = 0; i < barCount; i++) {
+          const h = Math.max(4, levels[i] * (height - 8));
+          const x = i * (barWidth + gap);
+          const y = height - h;
+          vizCtx.fillStyle = grad;
+          vizCtx.beginPath();
+          vizCtx.roundRect(x, y, barWidth, h, 4);
+          vizCtx.fill();
+        }
+      } else if (vizMode === "wave") {
+        const pts = 64;
+        const levels = sampleLevels(pts);
+        const grad = vizCtx.createLinearGradient(0, 0, width, 0);
+        grad.addColorStop(0, accent2);
+        grad.addColorStop(0.5, accent);
+        grad.addColorStop(1, success);
+
+        vizCtx.strokeStyle = grad;
+        vizCtx.lineWidth = 3;
+        vizCtx.beginPath();
+        for (let i = 0; i < pts; i++) {
+          const x = (i / (pts - 1)) * width;
+          const delta = (levels[i] - 0.35) * (height * 0.9);
+          const y = height / 2 + delta;
+          if (i === 0) vizCtx.moveTo(x, y);
+          else vizCtx.lineTo(x, y);
+        }
+        vizCtx.stroke();
+      } else {
+        const levels = sampleLevels(24);
+        const avg = levels.reduce((a, b) => a + b, 0) / levels.length;
+        const cx = width / 2;
+        const cy = height / 2;
+        const baseR = 14 + avg * 18;
+
+        const glow = vizCtx.createRadialGradient(cx, cy, 2, cx, cy, baseR + 18);
+        glow.addColorStop(0, accent);
+        glow.addColorStop(1, "transparent");
+        vizCtx.fillStyle = glow;
+        vizCtx.beginPath();
+        vizCtx.arc(cx, cy, baseR + 18, 0, Math.PI * 2);
+        vizCtx.fill();
+
+        vizCtx.strokeStyle = accent2;
+        vizCtx.lineWidth = 2.5;
+        vizCtx.beginPath();
+        for (let i = 0; i < levels.length; i++) {
+          const angle = (i / levels.length) * Math.PI * 2 + vizTime * 0.3;
+          const r = baseR + levels[i] * 14;
+          const x = cx + Math.cos(angle) * r;
+          const y = cy + Math.sin(angle) * (r * 0.72);
+          if (i === 0) vizCtx.moveTo(x, y);
+          else vizCtx.lineTo(x, y);
+        }
+        vizCtx.closePath();
+        vizCtx.stroke();
+      }
+
+      requestAnimationFrame(drawVisualizer);
+    }
+
     function positionSettingsPopover() {
       const rect = settingsBtn.getBoundingClientRect();
-      const top = Math.max(16, Math.min(window.innerHeight - 340, rect.bottom + 8));
+      const top = Math.max(16, Math.min(window.innerHeight - 400, rect.bottom + 8));
       settingsPopover.style.top = `${top}px`;
     }
 
@@ -1048,6 +1397,84 @@
       const dict = I18N[currentLang] || I18N.lo;
       return dict[key] ?? I18N.lo[key] ?? key;
     }
+
+    function getWallpaperForTheme(theme) {
+      if (sessionWallpapers[theme]) {
+        return { dataUrl: sessionWallpapers[theme], persisted: false };
+      }
+      try {
+        const saved = localStorage.getItem(WALLPAPER_PREFIX + theme);
+        if (saved && saved.startsWith("data:image/")) {
+          return { dataUrl: saved, persisted: true };
+        }
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດອ່ານຮູບພື້ນຫຼັງໄດ້:", e);
+      }
+      return { dataUrl: "", persisted: false };
+    }
+
+    function applyWallpaperForTheme(theme, noteOverrideKey = null) {
+      const { dataUrl, persisted } = getWallpaperForTheme(theme);
+      if (dataUrl) {
+        const safeUrl = dataUrl.replace(/"/g, "%22");
+        document.body.style.setProperty("--bg-image", `url("${safeUrl}")`);
+        document.body.classList.add("has-wallpaper");
+        clearWallpaperBtn.disabled = false;
+        wallpaperNoteKey = noteOverrideKey || (persisted ? "wallpaperSaved" : "wallpaperSessionOnly");
+      } else {
+        document.body.style.setProperty("--bg-image", "none");
+        document.body.classList.remove("has-wallpaper");
+        clearWallpaperBtn.disabled = true;
+        wallpaperNoteKey = "wallpaperNone";
+      }
+      wallpaperNoteEl.textContent = t(wallpaperNoteKey);
+    }
+
+    pickWallpaperBtn.addEventListener("click", () => {
+      wallpaperInput.click();
+    });
+
+    clearWallpaperBtn.addEventListener("click", () => {
+      delete sessionWallpapers[activeTheme];
+      try {
+        localStorage.removeItem(WALLPAPER_PREFIX + activeTheme);
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດລຶບຮູບພື້ນຫຼັງໄດ້:", e);
+      }
+      wallpaperInput.value = "";
+      applyWallpaperForTheme(activeTheme);
+    });
+
+    wallpaperInput.addEventListener("change", () => {
+      const file = wallpaperInput.files && wallpaperInput.files[0];
+      if (!file) return;
+      if (!file.type || !file.type.startsWith("image/")) {
+        wallpaperNoteKey = "wallpaperInvalid";
+        wallpaperNoteEl.textContent = t(wallpaperNoteKey);
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = typeof reader.result === "string" ? reader.result : "";
+        if (!dataUrl.startsWith("data:image/")) return;
+
+        let savedToStorage = false;
+        try {
+          localStorage.setItem(WALLPAPER_PREFIX + activeTheme, dataUrl);
+          savedToStorage = true;
+          delete sessionWallpapers[activeTheme];
+        } catch {
+          sessionWallpapers[activeTheme] = dataUrl;
+        }
+
+        applyWallpaperForTheme(
+          activeTheme,
+          savedToStorage ? "wallpaperSaved" : "wallpaperSessionOnly"
+        );
+      };
+      reader.readAsDataURL(file);
+    });
 
     function loadRecentMap() {
       try {
@@ -1132,8 +1559,13 @@
       settingsLabelEl.textContent = t("settings");
       langGroupTitleEl.textContent = t("langGroup");
       themeGroupTitleEl.textContent = t("themeGroup");
+      wallpaperGroupTitleEl.textContent = t("wallpaperGroup");
+      pickWallpaperBtn.textContent = t("pickWallpaper");
+      clearWallpaperBtn.textContent = t("clearWallpaper");
+      wallpaperNoteEl.textContent = t(wallpaperNoteKey);
       viewGroupTitleEl.textContent = t("viewGroup");
       nowLabelEl.textContent = t("nowLabel");
+      updateVizCaption();
       listTitleEl.textContent = t("listTitle");
       viewListBtn.textContent = t("viewList");
       viewGridBtn.textContent = t("viewGrid");
@@ -1184,11 +1616,14 @@
     function applyTheme(theme) {
       const validThemes = ["dark", "light", "neon"];
       const selectedTheme = validThemes.includes(theme) ? theme : "dark";
+      activeTheme = selectedTheme;
       document.body.setAttribute("data-theme", selectedTheme);
 
       themeButtons.forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.themeValue === selectedTheme);
       });
+
+      applyWallpaperForTheme(selectedTheme);
 
       try {
         localStorage.setItem(THEME_KEY, selectedTheme);
@@ -1228,6 +1663,8 @@
       audio.src = "";
       currentStation = null;
       isPlaying = false;
+      liveAnalyserActive = false;
+      updateVizCaption();
       playBtn.disabled = true;
       playBtn.textContent = t("play");
       currentTitleEl.textContent = t("noStation");
@@ -1405,14 +1842,17 @@
       try {
         setStatus("connecting", false);
         recordRecentStation(currentStation.id);
+        setupAudioAnalyser();
         await audio.play();
         isPlaying = true;
+        updateVizCaption();
         playBtn.textContent = t("pause");
         setStatus("live", true);
         renderStations(emptyMsgKey);
       } catch (err) {
         console.error(err);
         isPlaying = false;
+        updateVizCaption();
         playBtn.textContent = t("play");
         setStatus("playError", false);
       }
@@ -1421,6 +1861,7 @@
     function pausePlayback() {
       audio.pause();
       isPlaying = false;
+      updateVizCaption();
       playBtn.textContent = t("play");
       setStatus("paused", false);
       renderStations(emptyMsgKey);
@@ -1450,6 +1891,7 @@
 
     audio.addEventListener("error", () => {
       isPlaying = false;
+      updateVizCaption();
       playBtn.textContent = t("play");
       setStatus("streamError", false);
       renderStations(emptyMsgKey);
@@ -1459,11 +1901,13 @@
     let savedLang = "lo";
     let savedSort = "recent";
     let savedView = "list";
+    let savedViz = "bars";
     try {
       savedTheme = localStorage.getItem(THEME_KEY) || "dark";
       savedLang = localStorage.getItem(LANG_KEY) || "lo";
       savedSort = localStorage.getItem(SORT_KEY) || "recent";
       savedView = localStorage.getItem(VIEW_KEY) || "list";
+      savedViz = localStorage.getItem(VIZ_KEY) || "bars";
     } catch (e) {
       console.warn("ບໍ່ສາມາດອ່ານຄ່າທີ່ບັນທຶກໄວ້ໄດ້:", e);
     }
@@ -1474,6 +1918,8 @@
     applyLanguage(savedLang);
     applySortMode(sortMode);
     applyViewMode(savedView);
+    applyVizMode(savedViz);
+    requestAnimationFrame(drawVisualizer);
     loadStationsFromApi();
   </script>
 </body>
