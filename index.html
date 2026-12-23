@@ -120,6 +120,7 @@
       flex-wrap: wrap;
     }
 
+    .lang-switcher,
     .theme-switcher {
       display: flex;
       background: var(--badge-bg);
@@ -128,6 +129,7 @@
       gap: 4px;
     }
 
+    .lang-btn,
     .theme-btn {
       background: transparent;
       color: var(--muted);
@@ -137,6 +139,7 @@
       font-weight: 600;
     }
 
+    .lang-btn.active,
     .theme-btn.active {
       background: var(--accent);
       color: var(--play-text);
@@ -228,6 +231,11 @@
       background: var(--card-hover);
     }
 
+    .btn-refresh.active {
+      background: var(--accent);
+      color: var(--play-text);
+    }
+
     .volume-box {
       display: flex;
       align-items: center;
@@ -247,13 +255,50 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .section-title {
       font-size: 1rem;
       color: var(--section-text);
+    }
+
+    .list-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .genre-bar {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: thin;
+    }
+
+    .genre-chip {
+      background: var(--badge-bg);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .genre-chip:hover {
+      background: var(--card-hover);
+      color: var(--text);
+    }
+
+    .genre-chip.active {
+      background: var(--accent);
+      color: var(--play-text);
     }
 
     .station-list {
@@ -288,6 +333,7 @@
     .station-info {
       flex: 1;
       cursor: pointer;
+      min-width: 0;
     }
 
     .station-name {
@@ -295,10 +341,26 @@
       font-size: 0.98rem;
     }
 
+    .station-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 3px;
+    }
+
     .station-genre {
       font-size: 0.8rem;
       color: var(--muted);
-      margin-top: 2px;
+    }
+
+    .recent-tag {
+      font-size: 0.72rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      font-weight: 600;
     }
 
     .empty-msg {
@@ -313,9 +375,15 @@
 <body data-theme="dark">
   <div class="app">
     <header>
-      <h1>📻 ວິທະຍຸອອນລາຍ</h1>
+      <h1 id="appHeading">📻 ວິທະຍຸອອນລາຍ</h1>
       <div class="header-actions">
-        <div class="theme-switcher" role="group" aria-label="ເລືອກທີມ">
+        <div class="lang-switcher" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang-value="lo">ລາວ</button>
+          <button type="button" class="lang-btn" data-lang-value="th">ไทย</button>
+          <button type="button" class="lang-btn" data-lang-value="en">EN</button>
+          <button type="button" class="lang-btn" data-lang-value="vi">VI</button>
+        </div>
+        <div class="theme-switcher" role="group" aria-label="Theme">
           <button type="button" class="theme-btn active" data-theme-value="dark">ມືດ</button>
           <button type="button" class="theme-btn" data-theme-value="light">ສະຫວ່າງ</button>
           <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
@@ -326,7 +394,7 @@
 
     <section class="now-playing">
       <div class="station-meta">
-        <div class="label">ກຳລັງເລືອກສະຖານີ</div>
+        <div id="nowLabel" class="label">ກຳລັງເລືອກສະຖານີ</div>
         <div id="currentTitle" class="title">ຍັງບໍ່ໄດ້ເລືອກສະຖານີ</div>
       </div>
 
@@ -342,9 +410,14 @@
     </section>
 
     <div class="section-header">
-      <h2 class="section-title">ລາຍການສະຖານີ</h2>
-      <button id="refreshBtn" type="button" class="btn-refresh">ຣີເຟຣຊ</button>
+      <h2 id="listTitle" class="section-title">ລາຍການສະຖານີ</h2>
+      <div class="list-actions">
+        <button id="sortRecentBtn" type="button" class="btn-refresh active">🕒 ຟັງລ່າສຸດ</button>
+        <button id="refreshBtn" type="button" class="btn-refresh">ຣີເຟຣຊ</button>
+      </div>
     </div>
+
+    <div id="genreBar" class="genre-bar" role="tablist" aria-label="Genres"></div>
     <div id="stationList" class="station-list"></div>
 
     <audio id="audioPlayer" preload="none"></audio>
@@ -354,12 +427,148 @@
     const API_BASE_URL = "https://multi-app-api.saisathomevongvilay.workers.dev";
     const APP_NAME = "radio";
     const THEME_KEY = "online_radio_theme_v1";
+    const LANG_KEY = "online_radio_lang_v1";
+    const RECENT_KEY = "online_radio_recent_v1";
+    const SORT_KEY = "online_radio_sort_v1";
+    const ALL_GENRE = "__all__";
+
+    const I18N = {
+      lo: {
+        pageTitle: "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio)",
+        heading: "📻 ວິທະຍຸອອນລາຍ",
+        themeDark: "ມືດ",
+        themeLight: "ສະຫວ່າງ",
+        themeNeon: "ນີອອນ",
+        nowLabel: "ກຳລັງເລືອກສະຖານີ",
+        noStation: "ຍັງບໍ່ໄດ້ເລືອກສະຖານີ",
+        play: "▶ ຫຼິ້ນ",
+        pause: "⏸ ຢຸດ",
+        listTitle: "ລາຍການສະຖານີ",
+        sortRecent: "🕒 ຟັງລ່າສຸດ",
+        sortDefault: "↕ ຄ່າເລີ່ມຕົ້ນ",
+        allGenres: "ທັງໝົດ",
+        recentBadge: "ຟັງລ່າສຸດ",
+        refresh: "ຣີເຟຣຊ",
+        loading: "ກຳລັງໂຫຼດ...",
+        connecting: "ກຳລັງເຊື່ອມຕໍ່...",
+        live: "● ກຳລັງຫຼິ້ນສົດ",
+        paused: "ຢຸດຊົ່ວຄາວ",
+        ready: (n) => `ພ້ອມໃຊ້ງານ (${n})`,
+        loadFailed: "ໂຫຼດບໍ່ສຳເລັດ",
+        loadFailedMsg: "ໂຫຼດລາຍການສະຖານີຈາກ API ບໍ່ສຳເລັດ",
+        emptyList: "ຍັງບໍ່ມີສະຖານີວິທະຍຸໃນ API",
+        emptyGenre: "ບໍ່ມີສະຖານີໃນໝວດໝູ່ນີ້",
+        invalidUrl: "URL Stream ບໍ່ຖືກຕ້ອງ",
+        playError: "ຫຼິ້ນບໍ່ໄດ້ (ກວດສອບ URL / CORS)",
+        streamError: "ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream",
+      },
+      th: {
+        pageTitle: "แอปฟังวิทยุออนไลน์ (Online Radio)",
+        heading: "📻 วิทยุออนไลน์",
+        themeDark: "มืด",
+        themeLight: "สว่าง",
+        themeNeon: "นีออน",
+        nowLabel: "กำลังเลือกสถานี",
+        noStation: "ยังไม่ได้เลือกสถานี",
+        play: "▶ เล่น",
+        pause: "⏸ หยุด",
+        listTitle: "รายการสถานี",
+        sortRecent: "🕒 ฟังล่าสุด",
+        sortDefault: "↕ ค่าเริ่มต้น",
+        allGenres: "ทั้งหมด",
+        recentBadge: "ฟังล่าสุด",
+        refresh: "รีเฟรช",
+        loading: "กำลังโหลด...",
+        connecting: "กำลังเชื่อมต่อ...",
+        live: "● กำลังเล่นสด",
+        paused: "หยุดชั่วคราว",
+        ready: (n) => `พร้อมใช้งาน (${n})`,
+        loadFailed: "โหลดไม่สำเร็จ",
+        loadFailedMsg: "โหลดรายการสถานีจาก API ไม่สำเร็จ",
+        emptyList: "ยังไม่มีสถานีวิทยุใน API",
+        emptyGenre: "ไม่มีสถานีในหมวดหมู่นี้",
+        invalidUrl: "URL Stream ไม่ถูกต้อง",
+        playError: "เล่นไม่ได้ (ตรวจสอบ URL / CORS)",
+        streamError: "เกิดข้อผิดพลาดในการโหลด Stream",
+      },
+      en: {
+        pageTitle: "Online Radio App",
+        heading: "📻 Online Radio",
+        themeDark: "Dark",
+        themeLight: "Light",
+        themeNeon: "Neon",
+        nowLabel: "Now Selected",
+        noStation: "No station selected",
+        play: "▶ Play",
+        pause: "⏸ Pause",
+        listTitle: "Station List",
+        sortRecent: "🕒 Recent",
+        sortDefault: "↕ Default",
+        allGenres: "All",
+        recentBadge: "Recent",
+        refresh: "Refresh",
+        loading: "Loading...",
+        connecting: "Connecting...",
+        live: "● Live",
+        paused: "Paused",
+        ready: (n) => `Ready (${n})`,
+        loadFailed: "Load failed",
+        loadFailedMsg: "Failed to load stations from API",
+        emptyList: "No radio stations in API yet",
+        emptyGenre: "No stations in this genre",
+        invalidUrl: "Invalid stream URL",
+        playError: "Cannot play (check URL / CORS)",
+        streamError: "Error loading stream",
+      },
+      vi: {
+        pageTitle: "Ứng dụng Nghe Radio Trực tuyến",
+        heading: "📻 Radio Trực tuyến",
+        themeDark: "Tối",
+        themeLight: "Sáng",
+        themeNeon: "Neon",
+        nowLabel: "Đang chọn đài",
+        noStation: "Chưa chọn đài",
+        play: "▶ Phát",
+        pause: "⏸ Dừng",
+        listTitle: "Danh sách đài",
+        sortRecent: "🕒 Nghe gần đây",
+        sortDefault: "↕ Mặc định",
+        allGenres: "Tất cả",
+        recentBadge: "Gần đây",
+        refresh: "Làm mới",
+        loading: "Đang tải...",
+        connecting: "Đang kết nối...",
+        live: "● Đang phát trực tiếp",
+        paused: "Tạm dừng",
+        ready: (n) => `Sẵn sàng (${n})`,
+        loadFailed: "Tải thất bại",
+        loadFailedMsg: "Không thể tải danh sách đài từ API",
+        emptyList: "Chưa có đài radio nào trong API",
+        emptyGenre: "Không có đài nào trong thể loại này",
+        invalidUrl: "URL Stream không hợp lệ",
+        playError: "Không thể phát (kiểm tra URL / CORS)",
+        streamError: "Lỗi khi tải Stream",
+      },
+    };
+
+    let currentLang = "lo";
+    let statusKey = "loading";
+    let statusIsLive = false;
+    let emptyMsgKey = "emptyList";
 
     let stations = [];
+    let selectedGenre = ALL_GENRE;
+    let sortMode = "recent"; // "recent" | "default"
+    let recentMap = {}; // { [stationId]: timestampMs }
     let currentStation = null;
     let isPlaying = false;
 
     const audio = document.getElementById("audioPlayer");
+    const appHeadingEl = document.getElementById("appHeading");
+    const nowLabelEl = document.getElementById("nowLabel");
+    const listTitleEl = document.getElementById("listTitle");
+    const sortRecentBtn = document.getElementById("sortRecentBtn");
+    const genreBarEl = document.getElementById("genreBar");
     const playBtn = document.getElementById("playBtn");
     const refreshBtn = document.getElementById("refreshBtn");
     const volumeSlider = document.getElementById("volumeSlider");
@@ -368,8 +577,111 @@
     const currentTitleEl = document.getElementById("currentTitle");
     const statusBadgeEl = document.getElementById("statusBadge");
     const themeButtons = document.querySelectorAll(".theme-btn");
+    const langButtons = document.querySelectorAll(".lang-btn");
 
     audio.volume = parseFloat(volumeSlider.value);
+
+    function t(key) {
+      const dict = I18N[currentLang] || I18N.lo;
+      return dict[key] ?? I18N.lo[key] ?? key;
+    }
+
+    function loadRecentMap() {
+      try {
+        const raw = localStorage.getItem(RECENT_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveRecentMap() {
+      try {
+        localStorage.setItem(RECENT_KEY, JSON.stringify(recentMap));
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກປະຫວັດການຟັງໄດ້:", e);
+      }
+    }
+
+    function recordRecentStation(stationId) {
+      if (!stationId) return;
+      recentMap[stationId] = Date.now();
+      const entries = Object.entries(recentMap)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 100);
+      recentMap = Object.fromEntries(entries);
+      saveRecentMap();
+    }
+
+    function applySortMode(mode) {
+      sortMode = mode === "default" ? "default" : "recent";
+      sortRecentBtn.classList.toggle("active", sortMode === "recent");
+      sortRecentBtn.textContent = sortMode === "recent" ? t("sortRecent") : t("sortDefault");
+      try {
+        localStorage.setItem(SORT_KEY, sortMode);
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກໂໝດຈັດລຽງໄດ້:", e);
+      }
+      renderStations(emptyMsgKey);
+    }
+
+    function updateStatusDisplay() {
+      const val = t(statusKey);
+      statusBadgeEl.textContent = typeof val === "function" ? val(stations.length) : val;
+      statusBadgeEl.classList.toggle("live", statusIsLive);
+    }
+
+    function setStatus(key, isLive = false) {
+      statusKey = key;
+      statusIsLive = isLive;
+      updateStatusDisplay();
+    }
+
+    function applyLanguage(lang) {
+      const validLangs = ["lo", "th", "en", "vi"];
+      currentLang = validLangs.includes(lang) ? lang : "lo";
+      document.documentElement.lang = currentLang;
+      document.title = t("pageTitle");
+
+      appHeadingEl.textContent = t("heading");
+      nowLabelEl.textContent = t("nowLabel");
+      listTitleEl.textContent = t("listTitle");
+      refreshBtn.textContent = t("refresh");
+      sortRecentBtn.textContent = sortMode === "recent" ? t("sortRecent") : t("sortDefault");
+
+      themeButtons.forEach((btn) => {
+        const themeVal = btn.dataset.themeValue;
+        if (themeVal === "dark") btn.textContent = t("themeDark");
+        if (themeVal === "light") btn.textContent = t("themeLight");
+        if (themeVal === "neon") btn.textContent = t("themeNeon");
+      });
+
+      langButtons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.langValue === currentLang);
+      });
+
+      playBtn.textContent = isPlaying ? t("pause") : t("play");
+      if (!currentStation) {
+        currentTitleEl.textContent = t("noStation");
+      }
+
+      updateStatusDisplay();
+      renderGenres();
+      renderStations(emptyMsgKey);
+
+      try {
+        localStorage.setItem(LANG_KEY, currentLang);
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກພາສາໄດ້:", e);
+      }
+    }
+
+    langButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.langValue);
+      });
+    });
 
     function applyTheme(theme) {
       const validThemes = ["dark", "light", "neon"];
@@ -402,18 +714,14 @@
       }
     }
 
-    function normalizeStation(raw) {
+    function normalizeStation(raw, index) {
       return {
         id: String(raw?.id ?? ""),
+        index,
         name: String(raw?.title ?? raw?.name ?? "").trim(),
         genre: String(raw?.genre ?? "General").trim() || "General",
         url: String(raw?.detail ?? raw?.url ?? "").trim(),
       };
-    }
-
-    function setStatus(text, isLive = false) {
-      statusBadgeEl.textContent = text;
-      statusBadgeEl.classList.toggle("live", isLive);
     }
 
     function stopCurrentAudio() {
@@ -422,12 +730,63 @@
       currentStation = null;
       isPlaying = false;
       playBtn.disabled = true;
-      playBtn.textContent = "▶ ຫຼິ້ນ";
-      currentTitleEl.textContent = "ຍັງບໍ່ໄດ້ເລືອກສະຖານີ";
+      playBtn.textContent = t("play");
+      currentTitleEl.textContent = t("noStation");
+    }
+
+    function renderGenres() {
+      genreBarEl.replaceChildren();
+      const genreCounts = new Map();
+      for (const s of stations) {
+        genreCounts.set(s.genre, (genreCounts.get(s.genre) || 0) + 1);
+      }
+
+      const genres = Array.from(genreCounts.keys()).sort((a, b) => a.localeCompare(b));
+      if (selectedGenre !== ALL_GENRE && !genreCounts.has(selectedGenre)) {
+        selectedGenre = ALL_GENRE;
+      }
+
+      const makeChip = (value, label, count) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "genre-chip" + (selectedGenre === value ? " active" : "");
+        btn.textContent = `${label} (${count})`;
+        btn.addEventListener("click", () => {
+          selectedGenre = value;
+          renderGenres();
+          renderStations(emptyMsgKey);
+        });
+        return btn;
+      };
+
+      genreBarEl.appendChild(makeChip(ALL_GENRE, t("allGenres"), stations.length));
+      for (const g of genres) {
+        genreBarEl.appendChild(makeChip(g, g, genreCounts.get(g)));
+      }
+    }
+
+    function getFilteredAndSortedStations() {
+      const filtered =
+        selectedGenre === ALL_GENRE
+          ? stations.slice()
+          : stations.filter((s) => s.genre === selectedGenre);
+
+      if (sortMode === "recent") {
+        filtered.sort((a, b) => {
+          const ta = recentMap[a.id] || 0;
+          const tb = recentMap[b.id] || 0;
+          if (ta !== tb) return tb - ta;
+          return a.index - b.index;
+        });
+      } else {
+        filtered.sort((a, b) => a.index - b.index);
+      }
+
+      return filtered;
     }
 
     async function loadStationsFromApi() {
-      setStatus("ກຳລັງໂຫຼດ...", false);
+      setStatus("loading", false);
       try {
         const url = `${API_BASE_URL}/api/items?app=${encodeURIComponent(APP_NAME)}`;
         const res = await fetch(url, { cache: "no-store" });
@@ -438,36 +797,49 @@
 
         const list = Array.isArray(data.items) ? data.items : [];
         stations = list
-          .map(normalizeStation)
+          .map((raw, idx) => normalizeStation(raw, idx))
           .filter((s) => s.id && s.name && isSafeStreamUrl(s.url));
 
         if (currentStation && !stations.some((s) => s.id === currentStation.id)) {
           stopCurrentAudio();
         }
 
-        renderStations();
-        setStatus(isPlaying ? "● ກຳລັງຫຼິ້ນສົດ" : `ພ້ອມໃຊ້ງານ (${stations.length})`, isPlaying);
+        emptyMsgKey = "emptyList";
+        renderGenres();
+        renderStations(emptyMsgKey);
+        setStatus(isPlaying ? "live" : "ready", isPlaying);
       } catch (err) {
         console.error(err);
         stations = [];
-        renderStations("ໂຫຼດລາຍການສະຖານີຈາກ API ບໍ່ສຳເລັດ");
-        setStatus("ໂຫຼດບໍ່ສຳເລັດ", false);
+        emptyMsgKey = "loadFailedMsg";
+        renderGenres();
+        renderStations(emptyMsgKey);
+        setStatus("loadFailed", false);
       }
     }
 
-    function renderStations(emptyMessage = "ຍັງບໍ່ມີສະຖານີວິທະຍຸໃນ API") {
+    function renderStations(emptyMessageKey = "emptyList") {
       stationListEl.replaceChildren();
 
       if (stations.length === 0) {
         const emptyEl = document.createElement("div");
         emptyEl.className = "empty-msg";
-        emptyEl.textContent = emptyMessage;
+        emptyEl.textContent = t(emptyMessageKey);
+        stationListEl.appendChild(emptyEl);
+        return;
+      }
+
+      const visibleStations = getFilteredAndSortedStations();
+      if (visibleStations.length === 0) {
+        const emptyEl = document.createElement("div");
+        emptyEl.className = "empty-msg";
+        emptyEl.textContent = t("emptyGenre");
         stationListEl.appendChild(emptyEl);
         return;
       }
 
       const fragment = document.createDocumentFragment();
-      for (const station of stations) {
+      for (const station of visibleStations) {
         const item = document.createElement("div");
         item.className = "station-item" + (currentStation?.id === station.id ? " active" : "");
 
@@ -478,11 +850,22 @@
         nameEl.className = "station-name";
         nameEl.textContent = station.name;
 
-        const genreEl = document.createElement("div");
+        const metaRow = document.createElement("div");
+        metaRow.className = "station-meta-row";
+
+        const genreEl = document.createElement("span");
         genreEl.className = "station-genre";
         genreEl.textContent = station.genre;
+        metaRow.appendChild(genreEl);
 
-        info.append(nameEl, genreEl);
+        if (recentMap[station.id]) {
+          const tag = document.createElement("span");
+          tag.className = "recent-tag";
+          tag.textContent = t("recentBadge");
+          metaRow.appendChild(tag);
+        }
+
+        info.append(nameEl, metaRow);
         info.addEventListener("click", () => selectAndPlay(station));
 
         item.appendChild(info);
@@ -494,13 +877,14 @@
 
     function selectAndPlay(station) {
       if (!isSafeStreamUrl(station.url)) {
-        setStatus("URL Stream ບໍ່ຖືກຕ້ອງ", false);
+        setStatus("invalidUrl", false);
         return;
       }
       currentStation = station;
       currentTitleEl.textContent = station.name;
       playBtn.disabled = false;
-      renderStations();
+      recordRecentStation(station.id);
+      renderStations(emptyMsgKey);
 
       audio.pause();
       audio.src = station.url;
@@ -511,24 +895,26 @@
     async function startPlayback() {
       if (!currentStation) return;
       try {
-        setStatus("ກຳລັງເຊື່ອມຕໍ່...", false);
+        setStatus("connecting", false);
+        recordRecentStation(currentStation.id);
         await audio.play();
         isPlaying = true;
-        playBtn.textContent = "⏸ ຢຸດ";
-        setStatus("● ກຳລັງຫຼິ້ນສົດ", true);
+        playBtn.textContent = t("pause");
+        setStatus("live", true);
+        renderStations(emptyMsgKey);
       } catch (err) {
         console.error(err);
         isPlaying = false;
-        playBtn.textContent = "▶ ຫຼິ້ນ";
-        setStatus("ຫຼິ້ນບໍ່ໄດ້ (ກວດສອບ URL / CORS)", false);
+        playBtn.textContent = t("play");
+        setStatus("playError", false);
       }
     }
 
     function pausePlayback() {
       audio.pause();
       isPlaying = false;
-      playBtn.textContent = "▶ ຫຼິ້ນ";
-      setStatus("ຢຸດຊົ່ວຄາວ", false);
+      playBtn.textContent = t("play");
+      setStatus("paused", false);
     }
 
     playBtn.addEventListener("click", () => {
@@ -541,6 +927,10 @@
       }
     });
 
+    sortRecentBtn.addEventListener("click", () => {
+      applySortMode(sortMode === "recent" ? "default" : "recent");
+    });
+
     refreshBtn.addEventListener("click", loadStationsFromApi);
 
     volumeSlider.addEventListener("input", () => {
@@ -551,12 +941,26 @@
 
     audio.addEventListener("error", () => {
       isPlaying = false;
-      playBtn.textContent = "▶ ຫຼິ້ນ";
-      setStatus("ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream", false);
+      playBtn.textContent = t("play");
+      setStatus("streamError", false);
     });
 
-    const savedTheme = localStorage.getItem(THEME_KEY);
-    applyTheme(savedTheme || "dark");
+    let savedTheme = "dark";
+    let savedLang = "lo";
+    let savedSort = "recent";
+    try {
+      savedTheme = localStorage.getItem(THEME_KEY) || "dark";
+      savedLang = localStorage.getItem(LANG_KEY) || "lo";
+      savedSort = localStorage.getItem(SORT_KEY) || "recent";
+    } catch (e) {
+      console.warn("ບໍ່ສາມາດອ່ານຄ່າທີ່ບັນທຶກໄວ້ໄດ້:", e);
+    }
+
+    recentMap = loadRecentMap();
+    sortMode = savedSort === "default" ? "default" : "recent";
+    applyTheme(savedTheme);
+    applyLanguage(savedLang);
+    applySortMode(sortMode);
     loadStationsFromApi();
   </script>
 </body>
