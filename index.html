@@ -453,6 +453,90 @@
       background: var(--card);
       border-radius: 12px;
     }
+
+    footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--now-border);
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .info-link {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .info-link:hover {
+      color: var(--accent);
+      background: var(--badge-bg);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 520px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--popover-bg);
+      border: 1px solid var(--popover-border);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .modal-close {
+      background: var(--badge-bg);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .modal-body {
+      color: var(--section-text);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
   </style>
 </head>
 <body data-theme="dark">
@@ -528,7 +612,23 @@
     <div id="genreBar" class="genre-bar" role="tablist" aria-label="Genres"></div>
     <div id="stationList" class="station-list"></div>
 
+    <footer>
+      <button type="button" class="info-link" data-info-doc="about" id="aboutLink">ກ່ຽວກັບເຮົາ</button>
+      <button type="button" class="info-link" data-info-doc="privacy" id="privacyLink">ຄວາມເປັນສ່ວນຕົວ</button>
+      <button type="button" class="info-link" data-info-doc="terms" id="termsLink">ເງື່ອນໄຂການບໍລິການ</button>
+    </footer>
+
     <audio id="audioPlayer" preload="none"></audio>
+  </div>
+
+  <div id="infoModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="infoModalTitle" class="modal-title"></h3>
+        <button id="infoModalClose" type="button" class="modal-close">✕</button>
+      </div>
+      <div id="infoModalBody" class="modal-body"></div>
+    </div>
   </div>
 
   <script>
@@ -572,6 +672,24 @@
         invalidUrl: "URL Stream ບໍ່ຖືກຕ້ອງ",
         playError: "ຫຼິ້ນບໍ່ໄດ້ (ກວດສອບ URL / CORS)",
         streamError: "ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream",
+        about: "ກ່ຽວກັບເຮົາ",
+        privacy: "ຄວາມເປັນສ່ວນຕົວ",
+        terms: "ເງື່ອນໄຂການບໍລິການ",
+        close: "ປິດ",
+        docs: {
+          about: [
+            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ໃຫ້ບໍລິການເຂົ້າເຖິງສະຖານີວິທະຍຸສົດຜ່ານ API ໂດຍຮອງຮັບການກັ່ນຕອງຕາມໝວດໝູ່, ການຈັດລຽງຕາມການຟັງລ່າສຸດ, ການປ່ຽນທີມ, ແລະ 4 ພາສາ.",
+            "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
+          ],
+          privacy: [
+            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ການຕັ້ງຄ່າພາສາ, ທີມ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດສະຖານີທີ່ຟັງລ່າສຸດຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
+            "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
+          ],
+          terms: [
+            "ການບໍລິການນີ້ມີໄວ້ເພື່ອຄວາມບັນເທີງ ແລະ ການຮັບຟັງຂ່າວສານ. ຄວາມພ້ອມໃຊ້ງານ ແລະ ຄຸນນະພາບສຽງຂຶ້ນກັບເຈົ້າຂອງສະຖານີ ແລະ ເຄືອຂ່າຍອິນເຕີເນັດ.",
+            "ກະລຸນາໃຊ້ງານຢ່າງເໝາະສົມ ແລະ ເຄົາລົບລິຂະສິດຂອງຜູ້ໃຫ້ບໍລິການສາຍສົ່ງ."
+          ]
+        }
       },
       th: {
         pageTitle: "แอปฟังวิทยุออนไลน์ (Online Radio)",
@@ -604,6 +722,24 @@
         invalidUrl: "URL Stream ไม่ถูกต้อง",
         playError: "เล่นไม่ได้ (ตรวจสอบ URL / CORS)",
         streamError: "เกิดข้อผิดพลาดในการโหลด Stream",
+        about: "เกี่ยวกับเรา",
+        privacy: "ความเป็นส่วนตัว",
+        terms: "เงื่อนไขการบริการ",
+        close: "ปิด",
+        docs: {
+          about: [
+            "แอปฟังวิทยุออนไลน์ (Online Radio) ให้บริการรับฟังสถานีวิทยุสดผ่าน API รองรับการกรองตามหมวดหมู่ การเรียงตามฟังล่าสุด การเปลี่ยนธีม และ 4 ภาษา",
+            "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
+          ],
+          privacy: [
+            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง การตั้งค่าภาษา ธีม โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
+            "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
+          ],
+          terms: [
+            "บริการนี้มีไว้เพื่อความบันเทิงและการรับฟังข่าวสาร ความพร้อมใช้งานและคุณภาพเสียงขึ้นอยู่กับเจ้าของสถานีและเครือข่ายอินเทอร์เน็ต",
+            "โปรดใช้งานอย่างเหมาะสมและเคารพลิขสิทธิ์ของผู้ให้บริการสตรีม"
+          ]
+        }
       },
       en: {
         pageTitle: "Online Radio App",
@@ -636,6 +772,24 @@
         invalidUrl: "Invalid stream URL",
         playError: "Cannot play (check URL / CORS)",
         streamError: "Error loading stream",
+        about: "About Us",
+        privacy: "Privacy",
+        terms: "Terms of Service",
+        close: "Close",
+        docs: {
+          about: [
+            "Online Radio lets you browse and play live radio stations from an API with genre filtering, recent sorting, themes, and 4-language support.",
+            "Station metadata and stream URLs are provided by external sources."
+          ],
+          privacy: [
+            "This app does not collect personal accounts on its own server. Language, theme, sort mode, and recently played stations are stored locally in your browser/device localStorage.",
+            "Playing a station connects directly to that broadcaster's stream URL."
+          ],
+          terms: [
+            "Provided for informational and entertainment listening. Uptime and audio quality depend on third-party broadcasters and your network connection.",
+            "Please use responsibly and respect stream providers' rights."
+          ]
+        }
       },
       vi: {
         pageTitle: "Ứng dụng Nghe Radio Trực tuyến",
@@ -668,13 +822,32 @@
         invalidUrl: "URL Stream không hợp lệ",
         playError: "Không thể phát (kiểm tra URL / CORS)",
         streamError: "Lỗi khi tải Stream",
-      },
+        about: "Về chúng tôi",
+        privacy: "Quyền riêng tư",
+        terms: "Điều khoản dịch vụ",
+        close: "Đóng",
+        docs: {
+          about: [
+            "Radio Trực tuyến cho phép nghe các đài phát thanh qua API, hỗ trợ lọc theo thể loại, sắp xếp theo lần nghe gần đây, đổi giao diện và 4 ngôn ngữ.",
+            "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
+          ],
+          privacy: [
+            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Ngôn ngữ, giao diện, chế độ sắp xếp và lịch sử nghe gần đây được lưu trong localStorage của thiết bị.",
+            "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
+          ],
+          terms: [
+            "Dịch vụ phục vụ mục đích giải trí và thông tin. Tính khả dụng và chất lượng âm thanh phụ thuộc vào nhà đài và mạng internet.",
+            "Vui lòng sử dụng hợp lý và tôn trọng bản quyền của bên cung cấp luồng."
+          ]
+        }
+      }
     };
 
     let currentLang = "lo";
     let statusKey = "loading";
     let statusIsLive = false;
     let emptyMsgKey = "emptyList";
+    let activeInfoDoc = null;
 
     let stations = [];
     let selectedGenre = ALL_GENRE;
@@ -704,6 +877,14 @@
     const statusBadgeEl = document.getElementById("statusBadge");
     const themeButtons = document.querySelectorAll(".theme-btn");
     const langButtons = document.querySelectorAll(".lang-btn");
+    const aboutLink = document.getElementById("aboutLink");
+    const privacyLink = document.getElementById("privacyLink");
+    const termsLink = document.getElementById("termsLink");
+    const infoLinks = document.querySelectorAll(".info-link");
+    const infoModalBackdrop = document.getElementById("infoModalBackdrop");
+    const infoModalTitle = document.getElementById("infoModalTitle");
+    const infoModalBody = document.getElementById("infoModalBody");
+    const infoModalClose = document.getElementById("infoModalClose");
 
     audio.volume = parseFloat(volumeSlider.value);
 
@@ -720,6 +901,38 @@
       settingsBtn.setAttribute("aria-expanded", String(isOpen));
     }
 
+    function renderInfoModal(docKey) {
+      const dict = I18N[currentLang] || I18N.lo;
+      const paragraphs = dict.docs?.[docKey] || I18N.lo.docs[docKey] || [];
+      infoModalTitle.textContent = t(docKey);
+      infoModalClose.setAttribute("aria-label", t("close"));
+      infoModalBody.replaceChildren();
+      for (const text of paragraphs) {
+        const p = document.createElement("p");
+        p.textContent = text;
+        infoModalBody.appendChild(p);
+      }
+    }
+
+    function openInfoModal(docKey) {
+      activeInfoDoc = docKey;
+      renderInfoModal(docKey);
+      infoModalBackdrop.classList.add("open");
+    }
+
+    function closeInfoModal() {
+      activeInfoDoc = null;
+      infoModalBackdrop.classList.remove("open");
+    }
+
+    infoLinks.forEach((btn) => {
+      btn.addEventListener("click", () => openInfoModal(btn.dataset.infoDoc));
+    });
+    infoModalClose.addEventListener("click", closeInfoModal);
+    infoModalBackdrop.addEventListener("click", (e) => {
+      if (e.target === infoModalBackdrop) closeInfoModal();
+    });
+
     settingsBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       const willOpen = !settingsPopover.classList.contains("open");
@@ -734,6 +947,7 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         setSettingsOpen(false);
+        closeInfoModal();
       }
     });
 
@@ -808,6 +1022,9 @@
       listTitleEl.textContent = t("listTitle");
       refreshBtn.textContent = t("refresh");
       sortRecentBtn.textContent = sortMode === "recent" ? t("sortRecent") : t("sortDefault");
+      aboutLink.textContent = t("about");
+      privacyLink.textContent = t("privacy");
+      termsLink.textContent = t("terms");
 
       themeButtons.forEach((btn) => {
         const themeVal = btn.dataset.themeValue;
@@ -823,6 +1040,10 @@
       playBtn.textContent = isPlaying ? t("pause") : t("play");
       if (!currentStation) {
         currentTitleEl.textContent = t("noStation");
+      }
+
+      if (activeInfoDoc) {
+        renderInfoModal(activeInfoDoc);
       }
 
       updateStatusDisplay();
