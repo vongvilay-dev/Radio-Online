@@ -220,6 +220,8 @@
       left: 16px;
       right: 16px;
       max-width: 340px;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
       margin: 0 auto;
       background: var(--popover-bg);
       border: 1px solid var(--popover-border);
@@ -283,6 +285,45 @@
     .view-btn.active {
       background: var(--accent);
       color: var(--play-text);
+    }
+
+    .tone-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--badge-bg);
+      padding: 10px;
+      border-radius: 12px;
+    }
+
+    .tone-row {
+      display: grid;
+      grid-template-columns: 62px 1fr 56px;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .tone-val {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .tone-reset-btn {
+      background: var(--card);
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      width: 100%;
+    }
+
+    .tone-reset-btn:hover {
+      background: var(--card-hover);
     }
 
     .palette-preview {
@@ -789,6 +830,28 @@
             </div>
 
             <div>
+              <div id="toneGroupTitle" class="settings-group-title">ໂທນສຽງ (EQ)</div>
+              <div class="tone-controls">
+                <div class="tone-row">
+                  <span id="toneBassLabel">Bass</span>
+                  <input id="toneBass" type="range" min="-12" max="12" step="1" value="0" />
+                  <span id="toneBassVal" class="tone-val">0 dB</span>
+                </div>
+                <div class="tone-row">
+                  <span id="toneMidLabel">Mid</span>
+                  <input id="toneMid" type="range" min="-12" max="12" step="1" value="0" />
+                  <span id="toneMidVal" class="tone-val">0 dB</span>
+                </div>
+                <div class="tone-row">
+                  <span id="toneTrebleLabel">Treble</span>
+                  <input id="toneTreble" type="range" min="-12" max="12" step="1" value="0" />
+                  <span id="toneTrebleVal" class="tone-val">0 dB</span>
+                </div>
+                <button id="toneResetBtn" type="button" class="tone-reset-btn">↺ ຣີເຊັດໂທນ</button>
+              </div>
+            </div>
+
+            <div>
               <div id="viewGroupTitle" class="settings-group-title">ມຸມມອງລາຍການ / View</div>
               <div class="view-switcher" role="group" aria-label="Station view">
                 <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
@@ -871,6 +934,7 @@
     const VIEW_KEY = "online_radio_view_v1";
     const VIZ_KEY = "online_radio_viz_v1";
     const PHOTO_THEME_KEY = "online_radio_photo_theme_v1";
+    const TONE_KEY = "online_radio_tone_v1";
     const ALL_GENRE = "__all__";
 
     const VIZ_PALETTE_20 = [
@@ -919,6 +983,11 @@
         wallpaperSaved: "ສ້າງ ແລະ ບັນທຶກທີມຈາກຮູບແລ້ວ",
         wallpaperSessionOnly: "ໃຊ້ທີມຮູບໃນເຊດຊັນນີ້ (ຮູບໃຫຍ່ເກີນບັນທຶກຖາວອນ)",
         wallpaperInvalid: "ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ",
+        toneGroup: "ໂທນສຽງ (EQ)",
+        toneBass: "Bass",
+        toneMid: "Mid",
+        toneTreble: "Treble",
+        toneReset: "↺ ຣີເຊັດໂທນ",
         viewGroup: "ມຸມມອງລາຍການ",
         themeDark: "ມືດ",
         themeLight: "ສະຫວ່າງ",
@@ -957,11 +1026,11 @@
         close: "ປິດ",
         docs: {
           about: [
-            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
+            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ການປັບໂທນສຽງ EQ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
             "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
           ],
           privacy: [
-            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ທີມທີ່ສ້າງຈາກຮູບ, ພາສາ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
+            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ທີມທີ່ສ້າງຈາກຮູບ, ຄ່າໂທນສຽງ, ພາສາ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
             "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
           ],
           terms: [
@@ -983,6 +1052,11 @@
         wallpaperSaved: "สร้างและบันทึกธีมจากรูปแล้ว",
         wallpaperSessionOnly: "ใช้ธีมรูปในเซสชันนี้ (ไฟล์ใหญ่เกินบันทึกถาวร)",
         wallpaperInvalid: "กรุณาเลือกไฟล์รูปภาพ",
+        toneGroup: "โทนเสียง (EQ)",
+        toneBass: "Bass",
+        toneMid: "Mid",
+        toneTreble: "Treble",
+        toneReset: "↺ รีเซ็ตโทน",
         viewGroup: "มุมมองรายการ",
         themeDark: "มืด",
         themeLight: "สว่าง",
@@ -1021,11 +1095,11 @@
         close: "ปิด",
         docs: {
           about: [
-            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับการสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี จอแสงสีเต้นตามเสียง ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
+            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับการสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี การปรับโทนเสียง EQ จอแสงสีเต้นตามเสียง ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
             "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
           ],
           privacy: [
-            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง ธีมจากรูป ภาษา โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
+            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง ธีมจากรูป ค่าโทนเสียง ภาษา โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
             "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
           ],
           terms: [
@@ -1047,6 +1121,11 @@
         wallpaperSaved: "Photo theme generated & saved",
         wallpaperSessionOnly: "Active for this session (too large to save)",
         wallpaperInvalid: "Please select an image file",
+        toneGroup: "Tone (EQ)",
+        toneBass: "Bass",
+        toneMid: "Mid",
+        toneTreble: "Treble",
+        toneReset: "↺ Reset Tone",
         viewGroup: "List View",
         themeDark: "Dark",
         themeLight: "Light",
@@ -1085,11 +1164,11 @@
         close: "Close",
         docs: {
           about: [
-            "Online Radio supports generating a full color theme from a gallery photo,  reactive visualizer, dark/light/neon themes, lock screen media controls, and 4 languages.",
+            "Online Radio supports generating a full color theme from a gallery photo, EQ tone adjustment, reactive visualizer, dark/light/neon themes, lock screen media controls, and 4 languages.",
             "Station metadata and stream URLs are provided by external sources."
           ],
           privacy: [
-            "This app does not collect personal accounts on its own server. Generated photo theme, language, sort mode, and recently played stations are stored locally in localStorage.",
+            "This app does not collect personal accounts on its own server. Generated photo theme, tone settings, language, sort mode, and recently played stations are stored locally in localStorage.",
             "Playing a station connects directly to that broadcaster's stream URL."
           ],
           terms: [
@@ -1111,6 +1190,11 @@
         wallpaperSaved: "Đã tạo và lưu giao diện từ ảnh",
         wallpaperSessionOnly: "Dùng trong phiên này (ảnh quá lớn để lưu)",
         wallpaperInvalid: "Vui lòng chọn tệp hình ảnh",
+        toneGroup: "Âm sắc (EQ)",
+        toneBass: "Bass",
+        toneMid: "Mid",
+        toneTreble: "Treble",
+        toneReset: "↺ Đặt lại âm",
         viewGroup: "Chế độ hiển thị",
         themeDark: "Tối",
         themeLight: "Sáng",
@@ -1149,11 +1233,11 @@
         close: "Đóng",
         docs: {
           about: [
-            "Radio Trực tuyến hỗ trợ tạo bộ màu giao diện tự động từ ảnh thư viện, hiệu ứng ánh sáng theo nhạc, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
+            "Radio Trực tuyến hỗ trợ tạo bộ màu giao diện tự động từ ảnh thư viện, chỉnh âm sắc EQ, hiệu ứng ánh sáng theo nhạc, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
             "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
           ],
           privacy: [
-            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Giao diện ảnh, ngôn ngữ, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
+            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Giao diện ảnh, cài đặt âm sắc, ngôn ngữ, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
             "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
           ],
           terms: [
@@ -1181,6 +1265,7 @@
     let activeTheme = "dark";
     let photoThemeData = null;
     let wallpaperNoteKey = "wallpaperNone";
+    let toneSettings = { bass: 0, mid: 0, treble: 0 };
 
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
@@ -1195,6 +1280,17 @@
     const clearWallpaperBtn = document.getElementById("clearWallpaperBtn");
     const wallpaperInput = document.getElementById("wallpaperInput");
     const wallpaperNoteEl = document.getElementById("wallpaperNote");
+    const toneGroupTitleEl = document.getElementById("toneGroupTitle");
+    const toneBassLabelEl = document.getElementById("toneBassLabel");
+    const toneMidLabelEl = document.getElementById("toneMidLabel");
+    const toneTrebleLabelEl = document.getElementById("toneTrebleLabel");
+    const toneBassEl = document.getElementById("toneBass");
+    const toneMidEl = document.getElementById("toneMid");
+    const toneTrebleEl = document.getElementById("toneTreble");
+    const toneBassValEl = document.getElementById("toneBassVal");
+    const toneMidValEl = document.getElementById("toneMidVal");
+    const toneTrebleValEl = document.getElementById("toneTrebleVal");
+    const toneResetBtn = document.getElementById("toneResetBtn");
     const palettePreviewEl = document.getElementById("palettePreview");
     const swatchBgEl = document.getElementById("swatchBg");
     const swatchSurfaceEl = document.getElementById("swatchSurface");
@@ -1232,11 +1328,83 @@
     audio.volume = parseFloat(volumeSlider.value);
 
     let audioCtx = null;
+    let bassFilter = null;
+    let midFilter = null;
+    let trebleFilter = null;
     let analyser = null;
     let freqData = null;
     let mediaSourceCreated = false;
     let liveAnalyserActive = false;
     let vizTime = 0;
+
+    function clampGain(val) {
+      const n = Number(val);
+      if (!Number.isFinite(n)) return 0;
+      return Math.max(-12, Math.min(12, Math.round(n)));
+    }
+
+    function loadToneSettings() {
+      try {
+        const raw = localStorage.getItem(TONE_KEY);
+        if (!raw) return { bass: 0, mid: 0, treble: 0 };
+        const parsed = JSON.parse(raw);
+        return {
+          bass: clampGain(parsed?.bass),
+          mid: clampGain(parsed?.mid),
+          treble: clampGain(parsed?.treble)
+        };
+      } catch {
+        return { bass: 0, mid: 0, treble: 0 };
+      }
+    }
+
+    function formatGain(val) {
+      return `${val > 0 ? "+" : ""}${val} dB`;
+    }
+
+    function applyToneSettings(save = true) {
+      toneSettings = {
+        bass: clampGain(toneSettings.bass),
+        mid: clampGain(toneSettings.mid),
+        treble: clampGain(toneSettings.treble)
+      };
+
+      if (bassFilter) bassFilter.gain.value = toneSettings.bass;
+      if (midFilter) midFilter.gain.value = toneSettings.mid;
+      if (trebleFilter) trebleFilter.gain.value = toneSettings.treble;
+
+      toneBassEl.value = String(toneSettings.bass);
+      toneMidEl.value = String(toneSettings.mid);
+      toneTrebleEl.value = String(toneSettings.treble);
+
+      toneBassValEl.textContent = formatGain(toneSettings.bass);
+      toneMidValEl.textContent = formatGain(toneSettings.mid);
+      toneTrebleValEl.textContent = formatGain(toneSettings.treble);
+
+      if (save) {
+        try {
+          localStorage.setItem(TONE_KEY, JSON.stringify(toneSettings));
+        } catch (e) {
+          console.warn("ບໍ່ສາມາດບັນທຶກໂທນສຽງໄດ້:", e);
+        }
+      }
+    }
+
+    [toneBassEl, toneMidEl, toneTrebleEl].forEach((el) => {
+      el.addEventListener("input", () => {
+        toneSettings = {
+          bass: clampGain(toneBassEl.value),
+          mid: clampGain(toneMidEl.value),
+          treble: clampGain(toneTrebleEl.value)
+        };
+        applyToneSettings(true);
+      });
+    });
+
+    toneResetBtn.addEventListener("click", () => {
+      toneSettings = { bass: 0, mid: 0, treble: 0 };
+      applyToneSettings(true);
+    });
 
     function updateMediaSession() {
       if (!("mediaSession" in navigator)) return;
@@ -1290,13 +1458,33 @@
         }
         if (!mediaSourceCreated) {
           const source = audioCtx.createMediaElementSource(audio);
+
+          bassFilter = audioCtx.createBiquadFilter();
+          bassFilter.type = "lowshelf";
+          bassFilter.frequency.value = 180;
+
+          midFilter = audioCtx.createBiquadFilter();
+          midFilter.type = "peaking";
+          midFilter.frequency.value = 1000;
+          midFilter.Q.value = 1.0;
+
+          trebleFilter = audioCtx.createBiquadFilter();
+          trebleFilter.type = "highshelf";
+          trebleFilter.frequency.value = 3600;
+
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 128;
           analyser.smoothingTimeConstant = 0.82;
-          source.connect(analyser);
+
+          source.connect(bassFilter);
+          bassFilter.connect(midFilter);
+          midFilter.connect(trebleFilter);
+          trebleFilter.connect(analyser);
           analyser.connect(audioCtx.destination);
+
           freqData = new Uint8Array(analyser.frequencyBinCount);
           mediaSourceCreated = true;
+          applyToneSettings(false);
         }
         liveAnalyserActive = Boolean(analyser);
       } catch {
@@ -1463,7 +1651,7 @@
 
     function positionSettingsPopover() {
       const rect = settingsBtn.getBoundingClientRect();
-      const top = Math.max(16, Math.min(window.innerHeight - 440, rect.bottom + 8));
+      const top = Math.max(16, Math.min(window.innerHeight - 480, rect.bottom + 8));
       settingsPopover.style.top = `${top}px`;
     }
 
@@ -1870,6 +2058,11 @@
       pickWallpaperBtn.textContent = t("pickWallpaper");
       clearWallpaperBtn.textContent = t("clearWallpaper");
       wallpaperNoteEl.textContent = t(wallpaperNoteKey);
+      toneGroupTitleEl.textContent = t("toneGroup");
+      toneBassLabelEl.textContent = t("toneBass");
+      toneMidLabelEl.textContent = t("toneMid");
+      toneTrebleLabelEl.textContent = t("toneTreble");
+      toneResetBtn.textContent = t("toneReset");
       viewGroupTitleEl.textContent = t("viewGroup");
       nowLabelEl.textContent = t("nowLabel");
       updateVizCaption();
@@ -2241,10 +2434,12 @@
 
     photoThemeData = loadSavedPhotoTheme();
     if (photoThemeData) wallpaperNoteKey = "wallpaperSaved";
+    toneSettings = loadToneSettings();
     recentMap = loadRecentMap();
     sortMode = savedSort === "default" ? "default" : "recent";
     applyTheme(savedTheme);
     applyLanguage(savedLang);
+    applyToneSettings(false);
     applySortMode(sortMode);
     applyViewMode(savedView);
     applyVizMode(savedViz);
@@ -2253,3 +2448,4 @@
   </script>
 </body>
 </html>
+```[cite: 1]
