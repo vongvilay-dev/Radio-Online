@@ -88,6 +88,7 @@
       display: flex;
       justify-content: center;
       padding: 24px 16px;
+      overflow-x: hidden;
       transition: background 0.3s ease, color 0.25s ease;
     }
 
@@ -124,7 +125,6 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
-      position: relative;
     }
 
     .settings-wrap {
@@ -148,20 +148,34 @@
       outline: 1px solid var(--accent);
     }
 
+    .settings-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 35;
+      display: none;
+    }
+
+    .settings-backdrop.open {
+      display: block;
+    }
+
     .settings-popover {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 268px;
+      position: fixed;
+      top: 122px;
+      left: 16px;
+      right: 16px;
+      max-width: 340px;
+      margin: 0 auto;
       background: var(--popover-bg);
       border: 1px solid var(--popover-border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       box-shadow: var(--shadow);
       z-index: 40;
       display: none;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
     }
 
     .settings-popover.open {
@@ -169,10 +183,10 @@
     }
 
     .settings-group-title {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
@@ -184,7 +198,7 @@
       background: var(--badge-bg);
       padding: 4px;
       border-radius: 12px;
-      gap: 4px;
+      gap: 6px;
     }
 
     .theme-switcher {
@@ -195,10 +209,11 @@
     .theme-btn {
       background: transparent;
       color: var(--muted);
-      padding: 7px 8px;
+      padding: 8px 8px;
       border-radius: 9px;
-      font-size: 0.8rem;
+      font-size: 0.84rem;
       font-weight: 600;
+      white-space: nowrap;
     }
 
     .lang-btn:hover,
@@ -458,6 +473,7 @@
             <span id="settingsLabel">ການຕັ້ງຄ່າ</span>
           </button>
 
+          <div id="settingsBackdrop" class="settings-backdrop"></div>
           <div id="settingsPopover" class="settings-popover" role="dialog" aria-label="Settings">
             <div>
               <div id="langGroupTitle" class="settings-group-title">ພາສາ / Language</div>
@@ -669,8 +685,8 @@
 
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
-    const settingsWrapEl = document.getElementById("settingsWrap");
     const settingsBtn = document.getElementById("settingsBtn");
+    const settingsBackdrop = document.getElementById("settingsBackdrop");
     const settingsPopover = document.getElementById("settingsPopover");
     const settingsLabelEl = document.getElementById("settingsLabel");
     const langGroupTitleEl = document.getElementById("langGroupTitle");
@@ -691,7 +707,15 @@
 
     audio.volume = parseFloat(volumeSlider.value);
 
+    function positionSettingsPopover() {
+      const rect = settingsBtn.getBoundingClientRect();
+      const top = Math.max(16, Math.min(window.innerHeight - 280, rect.bottom + 8));
+      settingsPopover.style.top = `${top}px`;
+    }
+
     function setSettingsOpen(isOpen) {
+      if (isOpen) positionSettingsPopover();
+      settingsBackdrop.classList.toggle("open", isOpen);
       settingsPopover.classList.toggle("open", isOpen);
       settingsBtn.setAttribute("aria-expanded", String(isOpen));
     }
@@ -702,10 +726,9 @@
       setSettingsOpen(willOpen);
     });
 
-    document.addEventListener("click", (e) => {
-      if (!settingsWrapEl.contains(e.target)) {
-        setSettingsOpen(false);
-      }
+    settingsBackdrop.addEventListener("click", () => setSettingsOpen(false));
+    window.addEventListener("resize", () => {
+      if (settingsPopover.classList.contains("open")) positionSettingsPopover();
     });
 
     document.addEventListener("keydown", (e) => {
