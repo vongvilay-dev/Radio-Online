@@ -319,6 +319,32 @@
       color: var(--play-text);
     }
 
+    .view-switcher {
+      display: inline-flex;
+      background: var(--badge-bg);
+      padding: 2px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+    }
+
+    .view-btn.active {
+      background: var(--accent);
+      color: var(--play-text);
+    }
+
     .volume-box {
       display: flex;
       align-items: center;
@@ -386,10 +412,15 @@
 
     .station-list {
       display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
-      max-height: 340px;
+      max-height: 360px;
       overflow-y: auto;
       padding-right: 4px;
+    }
+
+    .station-list.grid-view {
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
     }
 
     .station-item {
@@ -417,11 +448,35 @@
       flex: 1;
       cursor: pointer;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .station-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--badge-bg);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+    }
+
+    .station-text {
+      min-width: 0;
+      flex: 1;
     }
 
     .station-name {
       font-weight: 600;
       font-size: 0.98rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .station-meta-row {
@@ -435,6 +490,9 @@
     .station-genre {
       font-size: 0.8rem;
       color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .recent-tag {
@@ -446,12 +504,44 @@
       font-weight: 600;
     }
 
+    .station-list.grid-view .station-item {
+      padding: 14px 12px;
+    }
+
+    .station-list.grid-view .station-info {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+    }
+
+    .station-list.grid-view .station-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      font-size: 1.35rem;
+    }
+
+    .station-list.grid-view .station-name {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      font-size: 0.9rem;
+      line-height: 1.3;
+    }
+
+    .station-list.grid-view .station-meta-row {
+      justify-content: center;
+    }
+
     .empty-msg {
       color: var(--muted);
       font-size: 0.92rem;
       padding: 12px;
       background: var(--card);
       border-radius: 12px;
+      grid-column: 1 / -1;
     }
 
     footer {
@@ -604,6 +694,10 @@
     <div class="section-header">
       <h2 id="listTitle" class="section-title">ລາຍການສະຖານີ</h2>
       <div class="list-actions">
+        <div class="view-switcher" role="group" aria-label="Station view">
+          <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
+          <button id="viewGridBtn" type="button" class="view-btn" data-view-value="grid">⊞ ໄອຄອນ</button>
+        </div>
         <button id="sortRecentBtn" type="button" class="btn-refresh active">🕒 ຟັງລ່າສຸດ</button>
         <button id="refreshBtn" type="button" class="btn-refresh">ຣີເຟຣຊ</button>
       </div>
@@ -638,6 +732,7 @@
     const LANG_KEY = "online_radio_lang_v1";
     const RECENT_KEY = "online_radio_recent_v1";
     const SORT_KEY = "online_radio_sort_v1";
+    const VIEW_KEY = "online_radio_view_v1";
     const ALL_GENRE = "__all__";
 
     const I18N = {
@@ -655,6 +750,8 @@
         play: "▶ ຫຼິ້ນ",
         pause: "⏸ ຢຸດ",
         listTitle: "ລາຍການສະຖານີ",
+        viewList: "☰ ແຖວ",
+        viewGrid: "⊞ ໄອຄອນ",
         sortRecent: "🕒 ຟັງລ່າສຸດ",
         sortDefault: "↕ ຄ່າເລີ່ມຕົ້ນ",
         allGenres: "ທັງໝົດ",
@@ -705,6 +802,8 @@
         play: "▶ เล่น",
         pause: "⏸ หยุด",
         listTitle: "รายการสถานี",
+        viewList: "☰ แถว",
+        viewGrid: "⊞ ไอคอน",
         sortRecent: "🕒 ฟังล่าสุด",
         sortDefault: "↕ ค่าเริ่มต้น",
         allGenres: "ทั้งหมด",
@@ -755,6 +854,8 @@
         play: "▶ Play",
         pause: "⏸ Pause",
         listTitle: "Station List",
+        viewList: "☰ List",
+        viewGrid: "⊞ Icons",
         sortRecent: "🕒 Recent",
         sortDefault: "↕ Default",
         allGenres: "All",
@@ -805,6 +906,8 @@
         play: "▶ Phát",
         pause: "⏸ Dừng",
         listTitle: "Danh sách đài",
+        viewList: "☰ Hàng",
+        viewGrid: "⊞ Biểu tượng",
         sortRecent: "🕒 Nghe gần đây",
         sortDefault: "↕ Mặc định",
         allGenres: "Tất cả",
@@ -852,6 +955,7 @@
     let stations = [];
     let selectedGenre = ALL_GENRE;
     let sortMode = "recent";
+    let viewMode = "list"; // "list" | "grid"
     let recentMap = {};
     let currentStation = null;
     let isPlaying = false;
@@ -866,6 +970,8 @@
     const themeGroupTitleEl = document.getElementById("themeGroupTitle");
     const nowLabelEl = document.getElementById("nowLabel");
     const listTitleEl = document.getElementById("listTitle");
+    const viewListBtn = document.getElementById("viewListBtn");
+    const viewGridBtn = document.getElementById("viewGridBtn");
     const sortRecentBtn = document.getElementById("sortRecentBtn");
     const genreBarEl = document.getElementById("genreBar");
     const playBtn = document.getElementById("playBtn");
@@ -984,6 +1090,21 @@
       saveRecentMap();
     }
 
+    function applyViewMode(mode) {
+      viewMode = mode === "grid" ? "grid" : "list";
+      stationListEl.classList.toggle("grid-view", viewMode === "grid");
+      viewListBtn.classList.toggle("active", viewMode === "list");
+      viewGridBtn.classList.toggle("active", viewMode === "grid");
+      try {
+        localStorage.setItem(VIEW_KEY, viewMode);
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກມຸມມອງໄດ້:", e);
+      }
+    }
+
+    viewListBtn.addEventListener("click", () => applyViewMode("list"));
+    viewGridBtn.addEventListener("click", () => applyViewMode("grid"));
+
     function applySortMode(mode) {
       sortMode = mode === "default" ? "default" : "recent";
       sortRecentBtn.classList.toggle("active", sortMode === "recent");
@@ -1020,6 +1141,8 @@
       themeGroupTitleEl.textContent = t("themeGroup");
       nowLabelEl.textContent = t("nowLabel");
       listTitleEl.textContent = t("listTitle");
+      viewListBtn.textContent = t("viewList");
+      viewGridBtn.textContent = t("viewGrid");
       refreshBtn.textContent = t("refresh");
       sortRecentBtn.textContent = sortMode === "recent" ? t("sortRecent") : t("sortDefault");
       aboutLink.textContent = t("about");
@@ -1222,11 +1345,19 @@
 
       const fragment = document.createDocumentFragment();
       for (const station of visibleStations) {
+        const isCurrent = currentStation?.id === station.id;
         const item = document.createElement("div");
-        item.className = "station-item" + (currentStation?.id === station.id ? " active" : "");
+        item.className = "station-item" + (isCurrent ? " active" : "");
 
         const info = document.createElement("div");
         info.className = "station-info";
+
+        const iconEl = document.createElement("div");
+        iconEl.className = "station-icon";
+        iconEl.textContent = isCurrent && isPlaying ? "🔊" : "📻";
+
+        const textWrap = document.createElement("div");
+        textWrap.className = "station-text";
 
         const nameEl = document.createElement("div");
         nameEl.className = "station-name";
@@ -1247,7 +1378,8 @@
           metaRow.appendChild(tag);
         }
 
-        info.append(nameEl, metaRow);
+        textWrap.append(nameEl, metaRow);
+        info.append(iconEl, textWrap);
         info.addEventListener("click", () => selectAndPlay(station));
 
         item.appendChild(info);
@@ -1297,6 +1429,7 @@
       isPlaying = false;
       playBtn.textContent = t("play");
       setStatus("paused", false);
+      renderStations(emptyMsgKey);
     }
 
     playBtn.addEventListener("click", () => {
@@ -1325,15 +1458,18 @@
       isPlaying = false;
       playBtn.textContent = t("play");
       setStatus("streamError", false);
+      renderStations(emptyMsgKey);
     });
 
     let savedTheme = "dark";
     let savedLang = "lo";
     let savedSort = "recent";
+    let savedView = "list";
     try {
       savedTheme = localStorage.getItem(THEME_KEY) || "dark";
       savedLang = localStorage.getItem(LANG_KEY) || "lo";
       savedSort = localStorage.getItem(SORT_KEY) || "recent";
+      savedView = localStorage.getItem(VIEW_KEY) || "list";
     } catch (e) {
       console.warn("ບໍ່ສາມາດອ່ານຄ່າທີ່ບັນທຶກໄວ້ໄດ້:", e);
     }
@@ -1343,6 +1479,7 @@
     applyTheme(savedTheme);
     applyLanguage(savedLang);
     applySortMode(sortMode);
+    applyViewMode(savedView);
     loadStationsFromApi();
   </script>
 </body>
