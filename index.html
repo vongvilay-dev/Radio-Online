@@ -2138,6 +2138,12 @@
       };
     }
 
+    function isDefaultStation(station) {
+      const target = DEFAULT_STATION_NAME.trim().toLowerCase();
+      const name = String(station?.name ?? "").trim().toLowerCase();
+      return name === target || name.includes(target);
+    }
+
     function findDefaultStation() {
       const target = DEFAULT_STATION_NAME.trim().toLowerCase();
       return (
@@ -2231,16 +2237,18 @@
         );
       });
 
-      if (sortMode === "recent") {
-        filtered.sort((a, b) => {
+      filtered.sort((a, b) => {
+        const aDef = isDefaultStation(a) ? 0 : 1;
+        const bDef = isDefaultStation(b) ? 0 : 1;
+        if (aDef !== bDef) return aDef - bDef;
+
+        if (sortMode === "recent") {
           const ta = recentMap[a.id] || 0;
           const tb = recentMap[b.id] || 0;
           if (ta !== tb) return tb - ta;
-          return a.index - b.index;
-        });
-      } else {
-        filtered.sort((a, b) => a.index - b.index);
-      }
+        }
+        return a.index - b.index;
+      });
 
       return filtered;
     }
