@@ -223,7 +223,7 @@
       top: 122px;
       left: 16px;
       right: 16px;
-      max-width: 340px;
+      max-width: 390px;
       max-height: calc(100vh - 32px);
       overflow-y: auto;
       margin: 0 auto;
@@ -467,6 +467,92 @@
     input[type="range"] {
       width: 100%;
       accent-color: var(--accent);
+    }
+
+    .eq-box {
+      background: var(--badge-bg);
+      border: 1px solid var(--now-border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .eq-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .eq-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eq-presets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .eq-preset-btn {
+      background: var(--card);
+      color: var(--muted);
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .eq-preset-btn:hover {
+      color: var(--text);
+      background: var(--card-hover);
+    }
+
+    .eq-preset-btn.active {
+      background: var(--accent);
+      color: var(--play-text);
+    }
+
+    .eq-bands {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+
+    .eq-band {
+      background: var(--card);
+      border: 1px solid var(--now-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .eq-band-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+    }
+
+    .eq-band-label {
+      color: var(--section-text);
+      font-weight: 700;
+    }
+
+    .eq-band-val {
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
     }
 
     .section-header {
@@ -880,6 +966,46 @@
                 <button id="viewGridBtn" type="button" class="view-btn" data-view-value="grid">⊞ ໄອຄອນ</button>
               </div>
             </div>
+
+            <div>
+              <div id="eqTitle" class="settings-group-title">🎛️ EQ 3 ແຖບ</div>
+              <div class="eq-box" aria-label="Equalizer">
+                <div class="eq-header">
+                  <div class="eq-actions">
+                    <button id="eqToggleBtn" type="button" class="btn-refresh active">ON</button>
+                    <button id="eqResetBtn" type="button" class="btn-refresh">Reset</button>
+                  </div>
+                </div>
+
+                <div id="eqPresets" class="eq-presets" role="group" aria-label="EQ Presets"></div>
+
+                <div class="eq-bands">
+                  <div class="eq-band">
+                    <div class="eq-band-top">
+                      <span class="eq-band-label">Bass</span>
+                      <span id="bassVal" class="eq-band-val">0 dB</span>
+                    </div>
+                    <input id="bassSlider" type="range" min="-12" max="12" step="1" value="0" />
+                  </div>
+
+                  <div class="eq-band">
+                    <div class="eq-band-top">
+                      <span class="eq-band-label">Mid</span>
+                      <span id="midVal" class="eq-band-val">0 dB</span>
+                    </div>
+                    <input id="midSlider" type="range" min="-12" max="12" step="1" value="0" />
+                  </div>
+
+                  <div class="eq-band">
+                    <div class="eq-band-top">
+                      <span class="eq-band-label">Treble</span>
+                      <span id="trebleVal" class="eq-band-val">0 dB</span>
+                    </div>
+                    <input id="trebleSlider" type="range" min="-12" max="12" step="1" value="0" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -968,9 +1094,21 @@
     const SORT_KEY = "online_radio_sort_v1";
     const VIEW_KEY = "online_radio_view_v1";
     const VIZ_KEY = "online_radio_viz_v1";
+    const EQ_KEY = "online_radio_eq_v1";
     const PHOTO_THEME_KEY = "online_radio_photo_theme_v1";
     const ALL_GENRE = "__all__";
     const FAV_GENRE = "__favorites__";
+
+    const EQ_PRESETS = [
+      { id: "flat", label: "Flat", bass: 0, mid: 0, treble: 0 },
+      { id: "bass", label: "Bass Boost", bass: 8, mid: -1, treble: 1 },
+      { id: "vocal", label: "Vocal", bass: -2, mid: 6, treble: 3 },
+      { id: "news", label: "News / Talk", bass: -4, mid: 7, treble: 2 },
+      { id: "pop", label: "Pop", bass: 4, mid: 3, treble: 5 },
+      { id: "rock", label: "Rock", bass: 6, mid: 2, treble: 6 },
+      { id: "jazz", label: "Jazz", bass: 3, mid: 4, treble: 2 },
+      { id: "night", label: "Night / Soft", bass: 2, mid: -3, treble: -5 }
+    ];
 
     const VIZ_PALETTE_20 = [
       "#ff3b30", "#ff7a00", "#ffb800", "#ffe600", "#b8ff00",
@@ -1028,6 +1166,10 @@
         vizCaption: "✨ ແສງສີຕາມສຽງ",
         vizLiveAudio: "✨ ສຽງຈິງ (Analyser)",
         vizAmbient: "✨ ໂໝດສຳຮອງ (CORS)",
+        eqTitle: "🎛️ EQ 3 ແຖບ",
+        eqOn: "ON",
+        eqOff: "OFF",
+        eqReset: "Reset",
         play: "▶ ຫຼິ້ນ",
         pause: "⏸ ຢຸດ",
         listTitle: "ລາຍການສະຖານີ",
@@ -1062,11 +1204,11 @@
         close: "ປິດ",
         docs: {
           about: [
-            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ລາຍການໂປດ, ການຄົ້ນຫາ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
+            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບ EQ 3 ແຖບ + 8 ຕົວເລືອກ, ການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ລາຍການໂປດ, ການຄົ້ນຫາ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
             "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
           ],
           privacy: [
-            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ທີມທີ່ສ້າງຈາກຮູບ, ພາສາ, ລາຍການໂປດ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
+            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. EQ, ທີມທີ່ສ້າງຈາກຮູບ, ພາສາ, ລາຍການໂປດ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
             "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
           ],
           terms: [
@@ -1098,6 +1240,10 @@
         vizCaption: "✨ แสงสีตามเสียง",
         vizLiveAudio: "✨ เสียงจริง (Analyser)",
         vizAmbient: "✨ โหมดสำรอง (CORS)",
+        eqTitle: "🎛️ EQ 3 แถบ",
+        eqOn: "ON",
+        eqOff: "OFF",
+        eqReset: "Reset",
         play: "▶ เล่น",
         pause: "⏸ หยุด",
         listTitle: "รายการสถานี",
@@ -1132,11 +1278,11 @@
         close: "ปิด",
         docs: {
           about: [
-            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับการสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี จอแสงสีเต้นตามเสียง รายการโปรด การค้นหา ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
+            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับ EQ 3 แถบ + 8 พรีเซ็ต การสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี จอแสงสีเต้นตามเสียง รายการโปรด การค้นหา ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
             "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
           ],
           privacy: [
-            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง ธีมจากรูป ภาษา รายการโปรด โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
+            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง EQ ธีมจากรูป ภาษา รายการโปรด โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
             "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
           ],
           terms: [
@@ -1168,6 +1314,10 @@
         vizCaption: "✨ Audio Visualizer",
         vizLiveAudio: "✨ Live Audio (Analyser)",
         vizAmbient: "✨ Fallback (CORS)",
+        eqTitle: "🎛️ 3-Band EQ",
+        eqOn: "ON",
+        eqOff: "OFF",
+        eqReset: "Reset",
         play: "▶ Play",
         pause: "⏸ Pause",
         listTitle: "Station List",
@@ -1202,11 +1352,11 @@
         close: "Close",
         docs: {
           about: [
-            "Online Radio supports generating a full color theme from a gallery photo, reactive visualizer, favorites, search, dark/light/neon themes, lock screen media controls, and 4 languages.",
+            "Online Radio supports a 3-band EQ + 8 presets, generating a full color theme from a gallery photo, reactive visualizer, favorites, search, dark/light/neon themes, lock screen media controls, and 4 languages.",
             "Station metadata and stream URLs are provided by external sources."
           ],
           privacy: [
-            "This app does not collect personal accounts on its own server. Generated photo theme, language, favorites, sort mode, and recently played stations are stored locally in localStorage.",
+            "This app does not collect personal accounts on its own server. EQ, generated photo theme, language, favorites, sort mode, and recently played stations are stored locally in localStorage.",
             "Playing a station connects directly to that broadcaster's stream URL."
           ],
           terms: [
@@ -1238,6 +1388,10 @@
         vizCaption: "✨ Hiệu ứng ánh sáng",
         vizLiveAudio: "✨ Âm thanh thật (Analyser)",
         vizAmbient: "✨ Dự phòng (CORS)",
+        eqTitle: "🎛️ EQ 3 băng tần",
+        eqOn: "ON",
+        eqOff: "OFF",
+        eqReset: "Reset",
         play: "▶ Phát",
         pause: "⏸ Dừng",
         listTitle: "Danh sách đài",
@@ -1272,11 +1426,11 @@
         close: "Đóng",
         docs: {
           about: [
-            "Radio Trực tuyến hỗ trợ tạo bộ màu giao diện tự động từ ảnh thư viện, hiệu ứng ánh sáng theo nhạc, yêu thích, tìm kiếm, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
+            "Radio Trực tuyến hỗ trợ EQ 3 băng tần + 8 chế độ cài sẵn, tạo bộ màu giao diện tự động từ ảnh thư viện, hiệu ứng ánh sáng theo nhạc, yêu thích, tìm kiếm, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
             "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
           ],
           privacy: [
-            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Giao diện ảnh, ngôn ngữ, yêu thích, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
+            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. EQ, giao diện ảnh, ngôn ngữ, yêu thích, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
             "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
           ],
           terms: [
@@ -1307,6 +1461,14 @@
     let photoThemeData = null;
     let wallpaperNoteKey = "wallpaperNone";
 
+    let eqState = {
+      enabled: true,
+      preset: "flat",
+      bass: 0,
+      mid: 0,
+      treble: 0
+    };
+
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
     const settingsBtn = document.getElementById("settingsBtn");
@@ -1331,6 +1493,16 @@
     const vizCanvas = document.getElementById("visualizerCanvas");
     const vizCtx = vizCanvas.getContext("2d");
     const vizModeButtons = document.querySelectorAll(".viz-mode-btn");
+    const eqTitleEl = document.getElementById("eqTitle");
+    const eqToggleBtn = document.getElementById("eqToggleBtn");
+    const eqResetBtn = document.getElementById("eqResetBtn");
+    const eqPresetsEl = document.getElementById("eqPresets");
+    const bassSlider = document.getElementById("bassSlider");
+    const midSlider = document.getElementById("midSlider");
+    const trebleSlider = document.getElementById("trebleSlider");
+    const bassValEl = document.getElementById("bassVal");
+    const midValEl = document.getElementById("midVal");
+    const trebleValEl = document.getElementById("trebleVal");
     const listTitleEl = document.getElementById("listTitle");
     const searchInput = document.getElementById("searchInput");
     const searchClearBtn = document.getElementById("searchClearBtn");
@@ -1360,10 +1532,85 @@
 
     let audioCtx = null;
     let analyser = null;
+    let bassFilter = null;
+    let midFilter = null;
+    let trebleFilter = null;
     let freqData = null;
     let mediaSourceCreated = false;
     let liveAnalyserActive = false;
     let vizTime = 0;
+
+    function formatDb(val) {
+      const n = Number(val) || 0;
+      return `${n > 0 ? "+" : ""}${n} dB`;
+    }
+
+    function loadEqState() {
+      try {
+        const raw = localStorage.getItem(EQ_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return;
+        eqState = {
+          enabled: parsed.enabled !== false,
+          preset: typeof parsed.preset === "string" ? parsed.preset : "flat",
+          bass: Math.max(-12, Math.min(12, Number(parsed.bass) || 0)),
+          mid: Math.max(-12, Math.min(12, Number(parsed.mid) || 0)),
+          treble: Math.max(-12, Math.min(12, Number(parsed.treble) || 0))
+        };
+      } catch {}
+    }
+
+    function saveEqState() {
+      try {
+        localStorage.setItem(EQ_KEY, JSON.stringify(eqState));
+      } catch {}
+    }
+
+    function syncEqFilters() {
+      const activeBass = eqState.enabled ? eqState.bass : 0;
+      const activeMid = eqState.enabled ? eqState.mid : 0;
+      const activeTreble = eqState.enabled ? eqState.treble : 0;
+
+      if (bassFilter) bassFilter.gain.value = activeBass;
+      if (midFilter) midFilter.gain.value = activeMid;
+      if (trebleFilter) trebleFilter.gain.value = activeTreble;
+    }
+
+    function renderEqPresets() {
+      eqPresetsEl.replaceChildren();
+      for (const preset of EQ_PRESETS) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "eq-preset-btn" + (eqState.preset === preset.id ? " active" : "");
+        btn.textContent = preset.label;
+        btn.addEventListener("click", () => {
+          eqState.preset = preset.id;
+          eqState.bass = preset.bass;
+          eqState.mid = preset.mid;
+          eqState.treble = preset.treble;
+          eqState.enabled = true;
+          applyEqUiAndSave();
+        });
+        eqPresetsEl.appendChild(btn);
+      }
+    }
+
+    function applyEqUiAndSave() {
+      bassSlider.value = String(eqState.bass);
+      midSlider.value = String(eqState.mid);
+      trebleSlider.value = String(eqState.treble);
+      bassValEl.textContent = formatDb(eqState.bass);
+      midValEl.textContent = formatDb(eqState.mid);
+      trebleValEl.textContent = formatDb(eqState.treble);
+
+      eqToggleBtn.textContent = eqState.enabled ? t("eqOn") : t("eqOff");
+      eqToggleBtn.classList.toggle("active", eqState.enabled);
+
+      renderEqPresets();
+      syncEqFilters();
+      saveEqState();
+    }
 
     function updateMediaSession() {
       if (!("mediaSession" in navigator)) return;
@@ -1417,14 +1664,34 @@
         }
         if (!mediaSourceCreated) {
           const source = audioCtx.createMediaElementSource(audio);
+
+          bassFilter = audioCtx.createBiquadFilter();
+          bassFilter.type = "lowshelf";
+          bassFilter.frequency.value = 180;
+
+          midFilter = audioCtx.createBiquadFilter();
+          midFilter.type = "peaking";
+          midFilter.frequency.value = 1000;
+          midFilter.Q.value = 1.0;
+
+          trebleFilter = audioCtx.createBiquadFilter();
+          trebleFilter.type = "highshelf";
+          trebleFilter.frequency.value = 3800;
+
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 128;
           analyser.smoothingTimeConstant = 0.82;
-          source.connect(analyser);
+
+          source.connect(bassFilter);
+          bassFilter.connect(midFilter);
+          midFilter.connect(trebleFilter);
+          trebleFilter.connect(analyser);
           analyser.connect(audioCtx.destination);
+
           freqData = new Uint8Array(analyser.frequencyBinCount);
           mediaSourceCreated = true;
         }
+        syncEqFilters();
         liveAnalyserActive = Boolean(analyser);
       } catch {
         liveAnalyserActive = false;
@@ -1590,7 +1857,7 @@
 
     function positionSettingsPopover() {
       const rect = settingsBtn.getBoundingClientRect();
-      const maxTop = Math.max(16, window.innerHeight - 440);
+      const maxTop = Math.max(16, window.innerHeight - 540);
       const top = Math.max(16, Math.min(maxTop, rect.bottom + 8));
       settingsPopover.style.top = `${top}px`;
     }
@@ -2031,6 +2298,9 @@
       viewGroupTitleEl.textContent = t("viewGroup");
       nowLabelEl.textContent = t("nowLabel");
       updateVizCaption();
+      eqTitleEl.textContent = t("eqTitle");
+      eqToggleBtn.textContent = eqState.enabled ? t("eqOn") : t("eqOff");
+      eqResetBtn.textContent = t("eqReset");
       listTitleEl.textContent = t("listTitle");
       searchInput.placeholder = t("searchPlaceholder");
       viewListBtn.textContent = t("viewList");
@@ -2445,6 +2715,37 @@
       }
     });
 
+    eqToggleBtn.addEventListener("click", () => {
+      eqState.enabled = !eqState.enabled;
+      applyEqUiAndSave();
+    });
+
+    eqResetBtn.addEventListener("click", () => {
+      eqState = { enabled: true, preset: "flat", bass: 0, mid: 0, treble: 0 };
+      applyEqUiAndSave();
+    });
+
+    bassSlider.addEventListener("input", () => {
+      eqState.bass = Number(bassSlider.value);
+      eqState.preset = "custom";
+      eqState.enabled = true;
+      applyEqUiAndSave();
+    });
+
+    midSlider.addEventListener("input", () => {
+      eqState.mid = Number(midSlider.value);
+      eqState.preset = "custom";
+      eqState.enabled = true;
+      applyEqUiAndSave();
+    });
+
+    trebleSlider.addEventListener("input", () => {
+      eqState.treble = Number(trebleSlider.value);
+      eqState.preset = "custom";
+      eqState.enabled = true;
+      applyEqUiAndSave();
+    });
+
     searchInput.addEventListener("input", () => {
       searchQuery = searchInput.value;
       searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
@@ -2495,6 +2796,7 @@
       console.warn("ບໍ່ສາມາດອ່ານຄ່າທີ່ບັນທຶກໄວ້ໄດ້:", e);
     }
 
+    loadEqState();
     photoThemeData = loadSavedPhotoTheme();
     if (photoThemeData) wallpaperNoteKey = "wallpaperSaved";
     recentMap = loadRecentMap();
@@ -2502,6 +2804,7 @@
     sortMode = savedSort === "default" ? "default" : "recent";
     applyTheme(savedTheme);
     applyLanguage(savedLang);
+    applyEqUiAndSave();
     applySortMode(sortMode);
     applyViewMode(savedView);
     applyVizMode(savedViz);
