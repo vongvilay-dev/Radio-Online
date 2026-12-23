@@ -192,7 +192,8 @@
     }
 
     .lang-switcher,
-    .theme-switcher {
+    .theme-switcher,
+    .view-switcher {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       background: var(--badge-bg);
@@ -206,7 +207,8 @@
     }
 
     .lang-btn,
-    .theme-btn {
+    .theme-btn,
+    .view-btn {
       background: transparent;
       color: var(--muted);
       padding: 8px 8px;
@@ -217,13 +219,15 @@
     }
 
     .lang-btn:hover,
-    .theme-btn:hover {
+    .theme-btn:hover,
+    .view-btn:hover {
       color: var(--text);
       background: var(--card-hover);
     }
 
     .lang-btn.active,
-    .theme-btn.active {
+    .theme-btn.active,
+    .view-btn.active {
       background: var(--accent);
       color: var(--play-text);
     }
@@ -315,32 +319,6 @@
     }
 
     .btn-refresh.active {
-      background: var(--accent);
-      color: var(--play-text);
-    }
-
-    .view-switcher {
-      display: inline-flex;
-      background: var(--badge-bg);
-      padding: 2px;
-      border-radius: 999px;
-      gap: 2px;
-    }
-
-    .view-btn {
-      background: transparent;
-      color: var(--muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-    }
-
-    .view-btn:hover {
-      color: var(--text);
-    }
-
-    .view-btn.active {
       background: var(--accent);
       color: var(--play-text);
     }
@@ -667,6 +645,14 @@
                 <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
               </div>
             </div>
+
+            <div>
+              <div id="viewGroupTitle" class="settings-group-title">ມຸມມອງລາຍການ / View</div>
+              <div class="view-switcher" role="group" aria-label="Station view">
+                <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
+                <button id="viewGridBtn" type="button" class="view-btn" data-view-value="grid">⊞ ໄອຄອນ</button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -694,10 +680,6 @@
     <div class="section-header">
       <h2 id="listTitle" class="section-title">ລາຍການສະຖານີ</h2>
       <div class="list-actions">
-        <div class="view-switcher" role="group" aria-label="Station view">
-          <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
-          <button id="viewGridBtn" type="button" class="view-btn" data-view-value="grid">⊞ ໄອຄອນ</button>
-        </div>
         <button id="sortRecentBtn" type="button" class="btn-refresh active">🕒 ຟັງລ່າສຸດ</button>
         <button id="refreshBtn" type="button" class="btn-refresh">ຣີເຟຣຊ</button>
       </div>
@@ -742,6 +724,7 @@
         settings: "ການຕັ້ງຄ່າ",
         langGroup: "ພາສາ",
         themeGroup: "ທີມ",
+        viewGroup: "ມຸມມອງລາຍການ",
         themeDark: "ມືດ",
         themeLight: "ສະຫວ່າງ",
         themeNeon: "ນີອອນ",
@@ -794,6 +777,7 @@
         settings: "การตั้งค่า",
         langGroup: "ภาษา",
         themeGroup: "ธีม",
+        viewGroup: "มุมมองรายการ",
         themeDark: "มืด",
         themeLight: "สว่าง",
         themeNeon: "นีออน",
@@ -846,6 +830,7 @@
         settings: "Settings",
         langGroup: "Language",
         themeGroup: "Theme",
+        viewGroup: "List View",
         themeDark: "Dark",
         themeLight: "Light",
         themeNeon: "Neon",
@@ -898,6 +883,7 @@
         settings: "Cài đặt",
         langGroup: "Ngôn ngữ",
         themeGroup: "Giao diện",
+        viewGroup: "Chế độ hiển thị",
         themeDark: "Tối",
         themeLight: "Sáng",
         themeNeon: "Neon",
@@ -955,7 +941,7 @@
     let stations = [];
     let selectedGenre = ALL_GENRE;
     let sortMode = "recent";
-    let viewMode = "list"; // "list" | "grid"
+    let viewMode = "list";
     let recentMap = {};
     let currentStation = null;
     let isPlaying = false;
@@ -968,6 +954,7 @@
     const settingsLabelEl = document.getElementById("settingsLabel");
     const langGroupTitleEl = document.getElementById("langGroupTitle");
     const themeGroupTitleEl = document.getElementById("themeGroupTitle");
+    const viewGroupTitleEl = document.getElementById("viewGroupTitle");
     const nowLabelEl = document.getElementById("nowLabel");
     const listTitleEl = document.getElementById("listTitle");
     const viewListBtn = document.getElementById("viewListBtn");
@@ -996,7 +983,7 @@
 
     function positionSettingsPopover() {
       const rect = settingsBtn.getBoundingClientRect();
-      const top = Math.max(16, Math.min(window.innerHeight - 280, rect.bottom + 8));
+      const top = Math.max(16, Math.min(window.innerHeight - 340, rect.bottom + 8));
       settingsPopover.style.top = `${top}px`;
     }
 
@@ -1102,8 +1089,14 @@
       }
     }
 
-    viewListBtn.addEventListener("click", () => applyViewMode("list"));
-    viewGridBtn.addEventListener("click", () => applyViewMode("grid"));
+    viewListBtn.addEventListener("click", () => {
+      applyViewMode("list");
+      setSettingsOpen(false);
+    });
+    viewGridBtn.addEventListener("click", () => {
+      applyViewMode("grid");
+      setSettingsOpen(false);
+    });
 
     function applySortMode(mode) {
       sortMode = mode === "default" ? "default" : "recent";
@@ -1139,6 +1132,7 @@
       settingsLabelEl.textContent = t("settings");
       langGroupTitleEl.textContent = t("langGroup");
       themeGroupTitleEl.textContent = t("themeGroup");
+      viewGroupTitleEl.textContent = t("viewGroup");
       nowLabelEl.textContent = t("nowLabel");
       listTitleEl.textContent = t("listTitle");
       viewListBtn.textContent = t("viewList");
