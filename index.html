@@ -28,6 +28,7 @@
       --badge-bg: rgba(255, 255, 255, 0.08);
       --success: #22c55e;
       --success-bg: rgba(34, 197, 94, 0.15);
+      --fav: #facc15;
       --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
 
@@ -53,6 +54,7 @@
       --badge-bg: rgba(15, 23, 42, 0.06);
       --success: #15803d;
       --success-bg: rgba(34, 197, 94, 0.16);
+      --fav: #ca8a04;
       --shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
     }
 
@@ -78,6 +80,7 @@
       --badge-bg: rgba(255, 255, 255, 0.08);
       --success: #4ade80;
       --success-bg: rgba(74, 222, 128, 0.16);
+      --fav: #fde047;
       --shadow: 0 20px 55px rgba(236, 72, 153, 0.22);
     }
 
@@ -103,6 +106,7 @@
       --badge-bg: rgba(255, 255, 255, 0.12);
       --success: #4ade80;
       --success-bg: rgba(74, 222, 128, 0.2);
+      --fav: #facc15;
       --shadow: 0 20px 55px rgba(0, 0, 0, 0.5);
     }
 
@@ -220,7 +224,7 @@
       left: 16px;
       right: 16px;
       max-width: 340px;
-      max-height: calc(100vh - 140px);
+      max-height: calc(100vh - 32px);
       overflow-y: auto;
       margin: 0 auto;
       background: var(--popover-bg);
@@ -285,74 +289,6 @@
     .view-btn.active {
       background: var(--accent);
       color: var(--play-text);
-    }
-
-    .tone-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      background: var(--badge-bg);
-      padding: 10px;
-      border-radius: 12px;
-    }
-
-    .tone-presets {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px;
-    }
-
-    .tone-preset-btn {
-      background: var(--card);
-      color: var(--muted);
-      padding: 6px 8px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .tone-preset-btn:hover {
-      background: var(--card-hover);
-      color: var(--text);
-    }
-
-    .tone-preset-btn.active {
-      background: var(--accent);
-      color: var(--play-text);
-    }
-
-    .tone-row {
-      display: grid;
-      grid-template-columns: 62px 1fr 56px;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    .tone-val {
-      text-align: right;
-      font-variant-numeric: tabular-nums;
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .tone-reset-btn {
-      background: var(--card);
-      color: var(--text);
-      padding: 7px 10px;
-      border-radius: 9px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      width: 100%;
-    }
-
-    .tone-reset-btn:hover {
-      background: var(--card-hover);
     }
 
     .palette-preview {
@@ -554,6 +490,54 @@
       flex-wrap: wrap;
     }
 
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--now-bg);
+      color: var(--text);
+      border: 1px solid var(--now-border);
+      border-radius: 12px;
+      padding: 10px 38px 10px 14px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--active-bg);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      color: var(--muted);
+      padding: 4px 8px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .search-clear:hover {
+      color: var(--text);
+      background: var(--badge-bg);
+    }
+
     .genre-bar {
       display: flex;
       gap: 8px;
@@ -597,10 +581,11 @@
     }
 
     .station-item {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       background: var(--card);
       border: 1px solid transparent;
       padding: 12px 14px;
@@ -677,8 +662,30 @@
       font-weight: 600;
     }
 
+    .fav-btn {
+      background: var(--badge-bg);
+      color: var(--muted);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 1rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .fav-btn:hover {
+      background: var(--card-hover);
+      color: var(--fav);
+    }
+
+    .fav-btn.active {
+      color: var(--fav);
+      background: rgba(250, 204, 21, 0.16);
+    }
+
     .station-list.grid-view .station-item {
       padding: 14px 12px;
+      flex-direction: column;
+      align-items: stretch;
     }
 
     .station-list.grid-view .station-info {
@@ -706,6 +713,14 @@
 
     .station-list.grid-view .station-meta-row {
       justify-content: center;
+    }
+
+    .station-list.grid-view .fav-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      padding: 4px 7px;
+      font-size: 0.9rem;
     }
 
     .empty-msg {
@@ -859,37 +874,6 @@
             </div>
 
             <div>
-              <div id="toneGroupTitle" class="settings-group-title">ໂທນສຽງ (EQ)</div>
-              <div class="tone-controls">
-                <div class="tone-presets" role="group" aria-label="Tone presets">
-                  <button type="button" class="tone-preset-btn active" data-tone-preset="flat">Flat</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="pop">Pop</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="rock">Rock</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="jazz">Jazz</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="bass">Bass Boost</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="vocal">Vocal</button>
-                  <button type="button" class="tone-preset-btn" data-tone-preset="acoustic">Acoustic</button>
-                </div>
-                <div class="tone-row">
-                  <span id="toneBassLabel">Bass</span>
-                  <input id="toneBass" type="range" min="-12" max="12" step="1" value="0" />
-                  <span id="toneBassVal" class="tone-val">0 dB</span>
-                </div>
-                <div class="tone-row">
-                  <span id="toneMidLabel">Mid</span>
-                  <input id="toneMid" type="range" min="-12" max="12" step="1" value="0" />
-                  <span id="toneMidVal" class="tone-val">0 dB</span>
-                </div>
-                <div class="tone-row">
-                  <span id="toneTrebleLabel">Treble</span>
-                  <input id="toneTreble" type="range" min="-12" max="12" step="1" value="0" />
-                  <span id="toneTrebleVal" class="tone-val">0 dB</span>
-                </div>
-                <button id="toneResetBtn" type="button" class="tone-reset-btn">↺ ຣີເຊັດໂທນ</button>
-              </div>
-            </div>
-
-            <div>
               <div id="viewGroupTitle" class="settings-group-title">ມຸມມອງລາຍການ / View</div>
               <div class="view-switcher" role="group" aria-label="Station view">
                 <button id="viewListBtn" type="button" class="view-btn active" data-view-value="list">☰ ແຖວ</button>
@@ -940,6 +924,17 @@
       </div>
     </div>
 
+    <div class="search-box">
+      <input
+        id="searchInput"
+        type="search"
+        class="search-input"
+        placeholder="ຄົ້ນຫາຊື່ສະຖານີ ຫຼື ໝວດໝູ່..."
+        autocomplete="off"
+      />
+      <button id="searchClearBtn" type="button" class="search-clear" aria-label="Clear search">✕</button>
+    </div>
+
     <div id="genreBar" class="genre-bar" role="tablist" aria-label="Genres"></div>
     <div id="stationList" class="station-list"></div>
 
@@ -965,25 +960,17 @@
   <script>
     const API_BASE_URL = "https://multi-app-api.saisathomevongvilay.workers.dev";
     const APP_NAME = "radio";
+    const DEFAULT_STATION_NAME = "Lao National radio";
     const THEME_KEY = "online_radio_theme_v1";
     const LANG_KEY = "online_radio_lang_v1";
     const RECENT_KEY = "online_radio_recent_v1";
+    const FAVORITES_KEY = "online_radio_favorites_v1";
     const SORT_KEY = "online_radio_sort_v1";
     const VIEW_KEY = "online_radio_view_v1";
     const VIZ_KEY = "online_radio_viz_v1";
     const PHOTO_THEME_KEY = "online_radio_photo_theme_v1";
-    const TONE_KEY = "online_radio_tone_v1";
     const ALL_GENRE = "__all__";
-
-    const TONE_PRESETS = {
-      flat: { bass: 0, mid: 0, treble: 0 },
-      pop: { bass: 3, mid: 2, treble: 4 },
-      rock: { bass: 6, mid: -1, treble: 5 },
-      jazz: { bass: 3, mid: 3, treble: 2 },
-      bass: { bass: 9, mid: 0, treble: -1 },
-      vocal: { bass: -2, mid: 6, treble: 3 },
-      acoustic: { bass: 4, mid: 2, treble: 4 }
-    };
+    const FAV_GENRE = "__favorites__";
 
     const VIZ_PALETTE_20 = [
       "#ff3b30", "#ff7a00", "#ffb800", "#ffe600", "#b8ff00",
@@ -1031,19 +1018,6 @@
         wallpaperSaved: "ສ້າງ ແລະ ບັນທຶກທີມຈາກຮູບແລ້ວ",
         wallpaperSessionOnly: "ໃຊ້ທີມຮູບໃນເຊດຊັນນີ້ (ຮູບໃຫຍ່ເກີນບັນທຶກຖາວອນ)",
         wallpaperInvalid: "ກະລຸນາເລືອກໄຟລ໌ຮູບພາບ",
-        toneGroup: "ໂທນສຽງ (EQ)",
-        tonePresetFlat: "ປົກກະຕິ",
-        tonePresetPop: "ປັອບ",
-        tonePresetRock: "ຣັອກ",
-        tonePresetJazz: "ແຈ໊ສ",
-        tonePresetBass: "ເນັ້ນເບສ",
-        tonePresetVocal: "ສຽງຮ້ອງ",
-        tonePresetAcoustic: "ອະຄູສຕິກ",
-        tonePresetCustom: "ກຳນົດເອງ",
-        toneBass: "Bass",
-        toneMid: "Mid",
-        toneTreble: "Treble",
-        toneReset: "↺ ຣີເຊັດໂທນ",
         viewGroup: "ມຸມມອງລາຍການ",
         themeDark: "ມືດ",
         themeLight: "ສະຫວ່າງ",
@@ -1057,12 +1031,16 @@
         play: "▶ ຫຼິ້ນ",
         pause: "⏸ ຢຸດ",
         listTitle: "ລາຍການສະຖານີ",
+        searchPlaceholder: "ຄົ້ນຫາຊື່ສະຖານີ ຫຼື ໝວດໝູ່...",
         viewList: "☰ ແຖວ",
         viewGrid: "⊞ ໄອຄອນ",
         sortRecent: "🕒 ຟັງລ່າສຸດ",
         sortDefault: "↕ ຄ່າເລີ່ມຕົ້ນ",
         allGenres: "ທັງໝົດ",
+        favoritesGenre: "⭐ ໂປດ",
         recentBadge: "ຟັງລ່າສຸດ",
+        addFav: "ເພີ່ມເຂົ້າລາຍການໂປດ",
+        removeFav: "ລຶບອອກຈາກລາຍການໂປດ",
         refresh: "ຣີເຟຣຊ",
         loading: "ກຳລັງໂຫຼດ...",
         connecting: "ກຳລັງເຊື່ອມຕໍ່...",
@@ -1073,6 +1051,8 @@
         loadFailedMsg: "ໂຫຼດລາຍການສະຖານີຈາກ API ບໍ່ສຳເລັດ",
         emptyList: "ຍັງບໍ່ມີສະຖານີວິທະຍຸໃນ API",
         emptyGenre: "ບໍ່ມີສະຖານີໃນໝວດໝູ່ນີ້",
+        emptyFavorites: "ຍັງບໍ່ມີສະຖານີໃນລາຍການໂປດ",
+        emptySearch: "ບໍ່ພົບສະຖານີທີ່ກົງກັບການຄົ້ນຫາ",
         invalidUrl: "URL Stream ບໍ່ຖືກຕ້ອງ",
         playError: "ຫຼິ້ນບໍ່ໄດ້ (ກວດສອບ URL / CORS)",
         streamError: "ເກີດຂໍ້ຜິດພາດໃນການໂຫຼດ Stream",
@@ -1082,11 +1062,11 @@
         close: "ປິດ",
         docs: {
           about: [
-            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ການປັບໂທນສຽງ EQ 7 ຕົວເລືອກ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
+            "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio) ຮອງຮັບການສ້າງທີມສີອັດຕະໂນມັດຈາກຮູບໃນແກລີ, ຈໍສະແດງແສງສີເຕັ້ນຕາມສຽງ, ລາຍການໂປດ, ການຄົ້ນຫາ, ທີມມືດ/ສະຫວ່າງ/ນີອອນ, ຄວບຄຸມເທິງໜ້າຈໍລັອກ, ແລະ 4 ພາສາ.",
             "ລາຍຊື່ສະຖານີ ແລະ ລິ້ງສາຍສົ່ງມາຈາກແຫຼ່ງຂໍ້ມູນພາຍນອກ."
           ],
           privacy: [
-            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ທີມທີ່ສ້າງຈາກຮູບ, ຄ່າໂທນສຽງ, ພາສາ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
+            "ແອັບບໍ່ມີການເກັບຂໍ້ມູນສ່ວນຕົວເທິງເຊີບເວີຂອງແອັບເອງ. ທີມທີ່ສ້າງຈາກຮູບ, ພາສາ, ລາຍການໂປດ, ໂໝດຈັດລຽງ ແລະ ປະຫວັດການຟັງຖືກເກັບໄວ້ໃນ localStorage ຂອງອຸປະກອນທ່ານ.",
             "ເມື່ອເລືອກຟັງສະຖານີ ອຸປະກອນຈະເຊື່ອມຕໍ່ກັບ URL Stream ຂອງສະຖານີນັ້ນໂດຍກົງ."
           ],
           terms: [
@@ -1108,19 +1088,6 @@
         wallpaperSaved: "สร้างและบันทึกธีมจากรูปแล้ว",
         wallpaperSessionOnly: "ใช้ธีมรูปในเซสชันนี้ (ไฟล์ใหญ่เกินบันทึกถาวร)",
         wallpaperInvalid: "กรุณาเลือกไฟล์รูปภาพ",
-        toneGroup: "โทนเสียง (EQ)",
-        tonePresetFlat: "ปกติ",
-        tonePresetPop: "ป๊อป",
-        tonePresetRock: "ร็อก",
-        tonePresetJazz: "แจ๊ส",
-        tonePresetBass: "เน้นเบส",
-        tonePresetVocal: "เสียงร้อง",
-        tonePresetAcoustic: "อะคูสติก",
-        tonePresetCustom: "กำหนดเอง",
-        toneBass: "Bass",
-        toneMid: "Mid",
-        toneTreble: "Treble",
-        toneReset: "↺ รีเซ็ตโทน",
         viewGroup: "มุมมองรายการ",
         themeDark: "มืด",
         themeLight: "สว่าง",
@@ -1134,12 +1101,16 @@
         play: "▶ เล่น",
         pause: "⏸ หยุด",
         listTitle: "รายการสถานี",
+        searchPlaceholder: "ค้นหาชื่อสถานี หรือหมวดหมู่...",
         viewList: "☰ แถว",
         viewGrid: "⊞ ไอคอน",
         sortRecent: "🕒 ฟังล่าสุด",
         sortDefault: "↕ ค่าเริ่มต้น",
         allGenres: "ทั้งหมด",
+        favoritesGenre: "⭐ โปรด",
         recentBadge: "ฟังล่าสุด",
+        addFav: "เพิ่มในรายการโปรด",
+        removeFav: "นำออกจากรายการโปรด",
         refresh: "รีเฟรช",
         loading: "กำลังโหลด...",
         connecting: "กำลังเชื่อมต่อ...",
@@ -1150,6 +1121,8 @@
         loadFailedMsg: "โหลดรายการสถานีจาก API ไม่สำเร็จ",
         emptyList: "ยังไม่มีสถานีวิทยุใน API",
         emptyGenre: "ไม่มีสถานีในหมวดหมู่นี้",
+        emptyFavorites: "ยังไม่มีสถานีในรายการโปรด",
+        emptySearch: "ไม่พบสถานีที่ตรงกับการค้นหา",
         invalidUrl: "URL Stream ไม่ถูกต้อง",
         playError: "เล่นไม่ได้ (ตรวจสอบ URL / CORS)",
         streamError: "เกิดข้อผิดพลาดในการโหลด Stream",
@@ -1159,11 +1132,11 @@
         close: "ปิด",
         docs: {
           about: [
-            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับการสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี การปรับโทนเสียง EQ 7 ตัวเลือก จอแสงสีเต้นตามเสียง ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
+            "แอปฟังวิทยุออนไลน์ (Online Radio) รองรับการสร้างธีมสีอัตโนมัติจากรูปในแกลเลอรี จอแสงสีเต้นตามเสียง รายการโปรด การค้นหา ธีมมืด/สว่าง/นีออน ควบคุมบนหน้าจอล็อก และ 4 ภาษา",
             "รายชื่อสถานีและลิงก์สตรีมมาจากแหล่งข้อมูลภายนอก"
           ],
           privacy: [
-            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง ธีมจากรูป ค่าโทนเสียง ภาษา โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
+            "แอปไม่ได้เก็บข้อมูลส่วนตัวบนเซิร์ฟเวอร์ของแอปเอง ธีมจากรูป ภาษา รายการโปรด โหมดเรียงลำดับ และประวัติฟังล่าสุดถูกเก็บไว้ใน localStorage ของอุปกรณ์คุณ",
             "เมื่อกดฟังสถานี อุปกรณ์จะเชื่อมต่อกับ URL Stream ของสถานีนั้นโดยตรง"
           ],
           terms: [
@@ -1185,19 +1158,6 @@
         wallpaperSaved: "Photo theme generated & saved",
         wallpaperSessionOnly: "Active for this session (too large to save)",
         wallpaperInvalid: "Please select an image file",
-        toneGroup: "Tone (EQ)",
-        tonePresetFlat: "Flat",
-        tonePresetPop: "Pop",
-        tonePresetRock: "Rock",
-        tonePresetJazz: "Jazz",
-        tonePresetBass: "Bass Boost",
-        tonePresetVocal: "Vocal",
-        tonePresetAcoustic: "Acoustic",
-        tonePresetCustom: "Custom",
-        toneBass: "Bass",
-        toneMid: "Mid",
-        toneTreble: "Treble",
-        toneReset: "↺ Reset Tone",
         viewGroup: "List View",
         themeDark: "Dark",
         themeLight: "Light",
@@ -1211,12 +1171,16 @@
         play: "▶ Play",
         pause: "⏸ Pause",
         listTitle: "Station List",
+        searchPlaceholder: "Search station name or genre...",
         viewList: "☰ List",
         viewGrid: "⊞ Icons",
         sortRecent: "🕒 Recent",
         sortDefault: "↕ Default",
         allGenres: "All",
+        favoritesGenre: "⭐ Favorites",
         recentBadge: "Recent",
+        addFav: "Add to favorites",
+        removeFav: "Remove from favorites",
         refresh: "Refresh",
         loading: "Loading...",
         connecting: "Connecting...",
@@ -1227,6 +1191,8 @@
         loadFailedMsg: "Failed to load stations from API",
         emptyList: "No radio stations in API yet",
         emptyGenre: "No stations in this genre",
+        emptyFavorites: "No favorite stations yet",
+        emptySearch: "No stations match your search",
         invalidUrl: "Invalid stream URL",
         playError: "Cannot play (check URL / CORS)",
         streamError: "Error loading stream",
@@ -1236,11 +1202,11 @@
         close: "Close",
         docs: {
           about: [
-            "Online Radio supports generating a full color theme from a gallery photo, 7-preset EQ tone adjustment, reactive visualizer, dark/light/neon themes, lock screen media controls, and 4 languages.",
+            "Online Radio supports generating a full color theme from a gallery photo, reactive visualizer, favorites, search, dark/light/neon themes, lock screen media controls, and 4 languages.",
             "Station metadata and stream URLs are provided by external sources."
           ],
           privacy: [
-            "This app does not collect personal accounts on its own server. Generated photo theme, tone settings, language, sort mode, and recently played stations are stored locally in localStorage.",
+            "This app does not collect personal accounts on its own server. Generated photo theme, language, favorites, sort mode, and recently played stations are stored locally in localStorage.",
             "Playing a station connects directly to that broadcaster's stream URL."
           ],
           terms: [
@@ -1262,19 +1228,6 @@
         wallpaperSaved: "Đã tạo và lưu giao diện từ ảnh",
         wallpaperSessionOnly: "Dùng trong phiên này (ảnh quá lớn để lưu)",
         wallpaperInvalid: "Vui lòng chọn tệp hình ảnh",
-        toneGroup: "Âm sắc (EQ)",
-        tonePresetFlat: "Mặc định",
-        tonePresetPop: "Pop",
-        tonePresetRock: "Rock",
-        tonePresetJazz: "Jazz",
-        tonePresetBass: "Tăng Bass",
-        tonePresetVocal: "Giọng hát",
-        tonePresetAcoustic: "Acoustic",
-        tonePresetCustom: "Tùy chỉnh",
-        toneBass: "Bass",
-        toneMid: "Mid",
-        toneTreble: "Treble",
-        toneReset: "↺ Đặt lại âm",
         viewGroup: "Chế độ hiển thị",
         themeDark: "Tối",
         themeLight: "Sáng",
@@ -1288,12 +1241,16 @@
         play: "▶ Phát",
         pause: "⏸ Dừng",
         listTitle: "Danh sách đài",
+        searchPlaceholder: "Tìm tên đài hoặc thể loại...",
         viewList: "☰ Hàng",
         viewGrid: "⊞ Biểu tượng",
         sortRecent: "🕒 Nghe gần đây",
         sortDefault: "↕ Mặc định",
         allGenres: "Tất cả",
+        favoritesGenre: "⭐ Yêu thích",
         recentBadge: "Gần đây",
+        addFav: "Thêm vào yêu thích",
+        removeFav: "Xóa khỏi yêu thích",
         refresh: "Làm mới",
         loading: "Đang tải...",
         connecting: "Đang kết nối...",
@@ -1304,6 +1261,8 @@
         loadFailedMsg: "Không thể tải danh sách đài từ API",
         emptyList: "Chưa có đài radio nào trong API",
         emptyGenre: "Không có đài nào trong thể loại này",
+        emptyFavorites: "Chưa có đài yêu thích nào",
+        emptySearch: "Không tìm thấy đài phù hợp",
         invalidUrl: "URL Stream không hợp lệ",
         playError: "Không thể phát (kiểm tra URL / CORS)",
         streamError: "Lỗi khi tải Stream",
@@ -1313,11 +1272,11 @@
         close: "Đóng",
         docs: {
           about: [
-            "Radio Trực tuyến hỗ trợ tạo bộ màu giao diện tự động từ ảnh thư viện, chỉnh âm sắc EQ 7 chế độ, hiệu ứng ánh sáng theo nhạc, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
+            "Radio Trực tuyến hỗ trợ tạo bộ màu giao diện tự động từ ảnh thư viện, hiệu ứng ánh sáng theo nhạc, yêu thích, tìm kiếm, giao diện tối/sáng/neon, điều khiển trên màn hình khóa và 4 ngôn ngữ.",
             "Danh sách đài và liên kết luồng phát đến từ nguồn bên ngoài."
           ],
           privacy: [
-            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Giao diện ảnh, cài đặt âm sắc, ngôn ngữ, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
+            "Ứng dụng không lưu tài khoản cá nhân trên máy chủ riêng. Giao diện ảnh, ngôn ngữ, yêu thích, chế độ sắp xếp và lịch sử nghe được lưu trong localStorage.",
             "Khi phát đài, thiết bị kết nối trực tiếp tới URL luồng của nhà đài."
           ],
           terms: [
@@ -1336,17 +1295,17 @@
 
     let stations = [];
     let selectedGenre = ALL_GENRE;
+    let searchQuery = "";
     let sortMode = "recent";
     let viewMode = "list";
     let vizMode = "bars";
     let recentMap = {};
+    let favoritesSet = new Set();
     let currentStation = null;
     let isPlaying = false;
     let activeTheme = "dark";
     let photoThemeData = null;
     let wallpaperNoteKey = "wallpaperNone";
-    let tonePreset = "flat";
-    let toneSettings = { bass: 0, mid: 0, treble: 0 };
 
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
@@ -1361,18 +1320,6 @@
     const clearWallpaperBtn = document.getElementById("clearWallpaperBtn");
     const wallpaperInput = document.getElementById("wallpaperInput");
     const wallpaperNoteEl = document.getElementById("wallpaperNote");
-    const toneGroupTitleEl = document.getElementById("toneGroupTitle");
-    const tonePresetButtons = document.querySelectorAll(".tone-preset-btn");
-    const toneBassLabelEl = document.getElementById("toneBassLabel");
-    const toneMidLabelEl = document.getElementById("toneMidLabel");
-    const toneTrebleLabelEl = document.getElementById("toneTrebleLabel");
-    const toneBassEl = document.getElementById("toneBass");
-    const toneMidEl = document.getElementById("toneMid");
-    const toneTrebleEl = document.getElementById("toneTreble");
-    const toneBassValEl = document.getElementById("toneBassVal");
-    const toneMidValEl = document.getElementById("toneMidVal");
-    const toneTrebleValEl = document.getElementById("toneTrebleVal");
-    const toneResetBtn = document.getElementById("toneResetBtn");
     const palettePreviewEl = document.getElementById("palettePreview");
     const swatchBgEl = document.getElementById("swatchBg");
     const swatchSurfaceEl = document.getElementById("swatchSurface");
@@ -1385,6 +1332,8 @@
     const vizCtx = vizCanvas.getContext("2d");
     const vizModeButtons = document.querySelectorAll(".viz-mode-btn");
     const listTitleEl = document.getElementById("listTitle");
+    const searchInput = document.getElementById("searchInput");
+    const searchClearBtn = document.getElementById("searchClearBtn");
     const viewListBtn = document.getElementById("viewListBtn");
     const viewGridBtn = document.getElementById("viewGridBtn");
     const sortRecentBtn = document.getElementById("sortRecentBtn");
@@ -1410,133 +1359,11 @@
     audio.volume = parseFloat(volumeSlider.value);
 
     let audioCtx = null;
-    let bassFilter = null;
-    let midFilter = null;
-    let trebleFilter = null;
     let analyser = null;
     let freqData = null;
     let mediaSourceCreated = false;
     let liveAnalyserActive = false;
     let vizTime = 0;
-
-    function clampGain(val) {
-      const n = Number(val);
-      if (!Number.isFinite(n)) return 0;
-      return Math.max(-12, Math.min(12, Math.round(n)));
-    }
-
-    function detectTonePreset(settings) {
-      for (const [key, preset] of Object.entries(TONE_PRESETS)) {
-        if (
-          preset.bass === settings.bass &&
-          preset.mid === settings.mid &&
-          preset.treble === settings.treble
-        ) {
-          return key;
-        }
-      }
-      return "custom";
-    }
-
-    function updateTonePresetLabels() {
-      const labelMap = {
-        flat: "tonePresetFlat",
-        pop: "tonePresetPop",
-        rock: "tonePresetRock",
-        jazz: "tonePresetJazz",
-        bass: "tonePresetBass",
-        vocal: "tonePresetVocal",
-        acoustic: "tonePresetAcoustic"
-      };
-      tonePresetButtons.forEach((btn) => {
-        const key = btn.dataset.tonePreset;
-        if (labelMap[key]) btn.textContent = t(labelMap[key]);
-        btn.classList.toggle("active", tonePreset === key);
-      });
-    }
-
-    function loadToneSettings() {
-      try {
-        const raw = localStorage.getItem(TONE_KEY);
-        if (!raw) return { preset: "flat", settings: { bass: 0, mid: 0, treble: 0 } };
-        const parsed = JSON.parse(raw);
-        const settings = {
-          bass: clampGain(parsed?.bass),
-          mid: clampGain(parsed?.mid),
-          treble: clampGain(parsed?.treble)
-        };
-        const preset =
-          typeof parsed?.preset === "string" && (TONE_PRESETS[parsed.preset] || parsed.preset === "custom")
-            ? parsed.preset
-            : detectTonePreset(settings);
-        return { preset, settings };
-      } catch {
-        return { preset: "flat", settings: { bass: 0, mid: 0, treble: 0 } };
-      }
-    }
-
-    function formatGain(val) {
-      return `${val > 0 ? "+" : ""}${val} dB`;
-    }
-
-    function applyToneSettings(save = true) {
-      toneSettings = {
-        bass: clampGain(toneSettings.bass),
-        mid: clampGain(toneSettings.mid),
-        treble: clampGain(toneSettings.treble)
-      };
-      tonePreset = detectTonePreset(toneSettings);
-
-      if (bassFilter) bassFilter.gain.value = toneSettings.bass;
-      if (midFilter) midFilter.gain.value = toneSettings.mid;
-      if (trebleFilter) trebleFilter.gain.value = toneSettings.treble;
-
-      toneBassEl.value = String(toneSettings.bass);
-      toneMidEl.value = String(toneSettings.mid);
-      toneTrebleEl.value = String(toneSettings.treble);
-
-      toneBassValEl.textContent = formatGain(toneSettings.bass);
-      toneMidValEl.textContent = formatGain(toneSettings.mid);
-      toneTrebleValEl.textContent = formatGain(toneSettings.treble);
-      updateTonePresetLabels();
-
-      if (save) {
-        try {
-          localStorage.setItem(TONE_KEY, JSON.stringify({ preset: tonePreset, ...toneSettings }));
-        } catch (e) {
-          console.warn("ບໍ່ສາມາດບັນທຶກໂທນສຽງໄດ້:", e);
-        }
-      }
-    }
-
-    tonePresetButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.dataset.tonePreset;
-        const preset = TONE_PRESETS[key];
-        if (!preset) return;
-        toneSettings = { ...preset };
-        tonePreset = key;
-        applyToneSettings(true);
-      });
-    });
-
-    [toneBassEl, toneMidEl, toneTrebleEl].forEach((el) => {
-      el.addEventListener("input", () => {
-        toneSettings = {
-          bass: clampGain(toneBassEl.value),
-          mid: clampGain(toneMidEl.value),
-          treble: clampGain(toneTrebleEl.value)
-        };
-        tonePreset = detectTonePreset(toneSettings);
-        applyToneSettings(true);
-      });
-    });
-
-    toneResetBtn.addEventListener("click", () => {
-      toneSettings = { ...TONE_PRESETS.flat };
-      tonePreset = "flat";
-      applyToneSettings(true);
-    });
 
     function updateMediaSession() {
       if (!("mediaSession" in navigator)) return;
@@ -1590,33 +1417,13 @@
         }
         if (!mediaSourceCreated) {
           const source = audioCtx.createMediaElementSource(audio);
-
-          bassFilter = audioCtx.createBiquadFilter();
-          bassFilter.type = "lowshelf";
-          bassFilter.frequency.value = 180;
-
-          midFilter = audioCtx.createBiquadFilter();
-          midFilter.type = "peaking";
-          midFilter.frequency.value = 1000;
-          midFilter.Q.value = 1.0;
-
-          trebleFilter = audioCtx.createBiquadFilter();
-          trebleFilter.type = "highshelf";
-          trebleFilter.frequency.value = 3600;
-
           analyser = audioCtx.createAnalyser();
           analyser.fftSize = 128;
           analyser.smoothingTimeConstant = 0.82;
-
-          source.connect(bassFilter);
-          bassFilter.connect(midFilter);
-          midFilter.connect(trebleFilter);
-          trebleFilter.connect(analyser);
+          source.connect(analyser);
           analyser.connect(audioCtx.destination);
-
           freqData = new Uint8Array(analyser.frequencyBinCount);
           mediaSourceCreated = true;
-          applyToneSettings(false);
         }
         liveAnalyserActive = Boolean(analyser);
       } catch {
@@ -1783,7 +1590,8 @@
 
     function positionSettingsPopover() {
       const rect = settingsBtn.getBoundingClientRect();
-      const top = Math.max(16, Math.min(window.innerHeight - 480, rect.bottom + 8));
+      const maxTop = Math.max(16, window.innerHeight - 440);
+      const top = Math.max(16, Math.min(maxTop, rect.bottom + 8));
       settingsPopover.style.top = `${top}px`;
     }
 
@@ -2131,6 +1939,36 @@
       saveRecentMap();
     }
 
+    function loadFavoritesSet() {
+      try {
+        const raw = localStorage.getItem(FAVORITES_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return new Set(Array.isArray(parsed) ? parsed.map(String) : []);
+      } catch {
+        return new Set();
+      }
+    }
+
+    function saveFavoritesSet() {
+      try {
+        localStorage.setItem(FAVORITES_KEY, JSON.stringify(Array.from(favoritesSet)));
+      } catch (e) {
+        console.warn("ບໍ່ສາມາດບັນທຶກລາຍການໂປດໄດ້:", e);
+      }
+    }
+
+    function toggleFavorite(stationId) {
+      if (!stationId) return;
+      if (favoritesSet.has(stationId)) {
+        favoritesSet.delete(stationId);
+      } else {
+        favoritesSet.add(stationId);
+      }
+      saveFavoritesSet();
+      renderGenres();
+      renderStations(emptyMsgKey);
+    }
+
     function applyViewMode(mode) {
       viewMode = mode === "grid" ? "grid" : "list";
       stationListEl.classList.toggle("grid-view", viewMode === "grid");
@@ -2190,16 +2028,11 @@
       pickWallpaperBtn.textContent = t("pickWallpaper");
       clearWallpaperBtn.textContent = t("clearWallpaper");
       wallpaperNoteEl.textContent = t(wallpaperNoteKey);
-      toneGroupTitleEl.textContent = t("toneGroup");
-      toneBassLabelEl.textContent = t("toneBass");
-      toneMidLabelEl.textContent = t("toneMid");
-      toneTrebleLabelEl.textContent = t("toneTreble");
-      toneResetBtn.textContent = t("toneReset");
-      updateTonePresetLabels();
       viewGroupTitleEl.textContent = t("viewGroup");
       nowLabelEl.textContent = t("nowLabel");
       updateVizCaption();
       listTitleEl.textContent = t("listTitle");
+      searchInput.placeholder = t("searchPlaceholder");
       viewListBtn.textContent = t("viewList");
       viewGridBtn.textContent = t("viewGrid");
       refreshBtn.textContent = t("refresh");
@@ -2305,6 +2138,26 @@
       };
     }
 
+    function findDefaultStation() {
+      const target = DEFAULT_STATION_NAME.trim().toLowerCase();
+      return (
+        stations.find((s) => s.name.toLowerCase() === target) ||
+        stations.find((s) => s.name.toLowerCase().includes(target)) ||
+        null
+      );
+    }
+
+    function setDefaultStationSelection(station) {
+      if (!station) return;
+      currentStation = station;
+      currentTitleEl.textContent = station.name;
+      playBtn.disabled = false;
+      if (!audio.src) {
+        audio.src = station.url;
+      }
+      updateMediaSession();
+    }
+
     function stopCurrentAudio() {
       audio.pause();
       audio.src = "";
@@ -2321,12 +2174,19 @@
     function renderGenres() {
       genreBarEl.replaceChildren();
       const genreCounts = new Map();
+      let favCount = 0;
+
       for (const s of stations) {
         genreCounts.set(s.genre, (genreCounts.get(s.genre) || 0) + 1);
+        if (favoritesSet.has(s.id)) favCount++;
       }
 
       const genres = Array.from(genreCounts.keys()).sort((a, b) => a.localeCompare(b));
-      if (selectedGenre !== ALL_GENRE && !genreCounts.has(selectedGenre)) {
+      if (
+        selectedGenre !== ALL_GENRE &&
+        selectedGenre !== FAV_GENRE &&
+        !genreCounts.has(selectedGenre)
+      ) {
         selectedGenre = ALL_GENRE;
       }
 
@@ -2344,16 +2204,32 @@
       };
 
       genreBarEl.appendChild(makeChip(ALL_GENRE, t("allGenres"), stations.length));
+      genreBarEl.appendChild(makeChip(FAV_GENRE, t("favoritesGenre"), favCount));
       for (const g of genres) {
         genreBarEl.appendChild(makeChip(g, g, genreCounts.get(g)));
       }
     }
 
     function getFilteredAndSortedStations() {
-      const filtered =
-        selectedGenre === ALL_GENRE
-          ? stations.slice()
-          : stations.filter((s) => s.genre === selectedGenre);
+      const q = searchQuery.trim().toLowerCase();
+
+      const filtered = stations.filter((s) => {
+        if (selectedGenre === FAV_GENRE && !favoritesSet.has(s.id)) {
+          return false;
+        } else if (
+          selectedGenre !== ALL_GENRE &&
+          selectedGenre !== FAV_GENRE &&
+          s.genre !== selectedGenre
+        ) {
+          return false;
+        }
+
+        if (!q) return true;
+        return (
+          s.name.toLowerCase().includes(q) ||
+          s.genre.toLowerCase().includes(q)
+        );
+      });
 
       if (sortMode === "recent") {
         filtered.sort((a, b) => {
@@ -2384,8 +2260,21 @@
           .map((raw, idx) => normalizeStation(raw, idx))
           .filter((s) => s.id && s.name && isSafeStreamUrl(s.url));
 
-        if (currentStation && !stations.some((s) => s.id === currentStation.id)) {
-          stopCurrentAudio();
+        if (currentStation) {
+          const matched = stations.find((s) => s.id === currentStation.id);
+          if (matched) {
+            currentStation = matched;
+            currentTitleEl.textContent = matched.name;
+          } else {
+            stopCurrentAudio();
+          }
+        }
+
+        if (!currentStation) {
+          const defaultStation = findDefaultStation();
+          if (defaultStation) {
+            setDefaultStationSelection(defaultStation);
+          }
         }
 
         emptyMsgKey = "emptyList";
@@ -2417,7 +2306,13 @@
       if (visibleStations.length === 0) {
         const emptyEl = document.createElement("div");
         emptyEl.className = "empty-msg";
-        emptyEl.textContent = t("emptyGenre");
+        if (searchQuery.trim()) {
+          emptyEl.textContent = t("emptySearch");
+        } else if (selectedGenre === FAV_GENRE) {
+          emptyEl.textContent = t("emptyFavorites");
+        } else {
+          emptyEl.textContent = t("emptyGenre");
+        }
         stationListEl.appendChild(emptyEl);
         return;
       }
@@ -2425,6 +2320,8 @@
       const fragment = document.createDocumentFragment();
       for (const station of visibleStations) {
         const isCurrent = currentStation?.id === station.id;
+        const isFav = favoritesSet.has(station.id);
+
         const item = document.createElement("div");
         item.className = "station-item" + (isCurrent ? " active" : "");
 
@@ -2461,7 +2358,18 @@
         info.append(iconEl, textWrap);
         info.addEventListener("click", () => selectAndPlay(station));
 
-        item.appendChild(info);
+        const favBtn = document.createElement("button");
+        favBtn.type = "button";
+        favBtn.className = "fav-btn" + (isFav ? " active" : "");
+        favBtn.textContent = isFav ? "★" : "☆";
+        favBtn.title = isFav ? t("removeFav") : t("addFav");
+        favBtn.setAttribute("aria-label", isFav ? t("removeFav") : t("addFav"));
+        favBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          toggleFavorite(station.id);
+        });
+
+        item.append(info, favBtn);
         fragment.appendChild(item);
       }
 
@@ -2529,6 +2437,20 @@
       }
     });
 
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      searchClearBtn.classList.toggle("visible", searchQuery.length > 0);
+      renderStations(emptyMsgKey);
+    });
+
+    searchClearBtn.addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      searchClearBtn.classList.remove("visible");
+      searchInput.focus();
+      renderStations(emptyMsgKey);
+    });
+
     sortRecentBtn.addEventListener("click", () => {
       applySortMode(sortMode === "recent" ? "default" : "recent");
     });
@@ -2567,14 +2489,11 @@
 
     photoThemeData = loadSavedPhotoTheme();
     if (photoThemeData) wallpaperNoteKey = "wallpaperSaved";
-    const loadedTone = loadToneSettings();
-    tonePreset = loadedTone.preset;
-    toneSettings = loadedTone.settings;
     recentMap = loadRecentMap();
+    favoritesSet = loadFavoritesSet();
     sortMode = savedSort === "default" ? "default" : "recent";
     applyTheme(savedTheme);
     applyLanguage(savedLang);
-    applyToneSettings(false);
     applySortMode(sortMode);
     applyViewMode(savedView);
     applyVizMode(savedViz);
