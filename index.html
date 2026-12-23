@@ -11,6 +11,8 @@
       --app-border: rgba(255, 255, 255, 0.08);
       --now-bg: rgba(15, 23, 42, 0.75);
       --now-border: rgba(255, 255, 255, 0.07);
+      --popover-bg: #0f172a;
+      --popover-border: rgba(255, 255, 255, 0.14);
       --card: #1e293b;
       --card-hover: #334155;
       --active-bg: rgba(56, 189, 248, 0.14);
@@ -32,6 +34,8 @@
       --app-border: rgba(15, 23, 42, 0.08);
       --now-bg: #f1f5f9;
       --now-border: rgba(15, 23, 42, 0.08);
+      --popover-bg: #ffffff;
+      --popover-border: rgba(15, 23, 42, 0.14);
       --card: #f8fafc;
       --card-hover: #e2e8f0;
       --active-bg: rgba(2, 132, 199, 0.12);
@@ -53,6 +57,8 @@
       --app-border: rgba(244, 114, 182, 0.22);
       --now-bg: rgba(16, 5, 34, 0.82);
       --now-border: rgba(192, 132, 252, 0.18);
+      --popover-bg: #190733;
+      --popover-border: rgba(244, 114, 182, 0.28);
       --card: #270d4a;
       --card-hover: #3b146e;
       --active-bg: rgba(244, 114, 182, 0.18);
@@ -118,25 +124,87 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      position: relative;
+    }
+
+    .settings-wrap {
+      position: relative;
+    }
+
+    .btn-settings {
+      background: var(--badge-bg);
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-settings:hover,
+    .btn-settings[aria-expanded="true"] {
+      background: var(--card-hover);
+      outline: 1px solid var(--accent);
+    }
+
+    .settings-popover {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 268px;
+      background: var(--popover-bg);
+      border: 1px solid var(--popover-border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow);
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .settings-popover.open {
+      display: flex;
+    }
+
+    .settings-group-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .lang-switcher,
     .theme-switcher {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
       background: var(--badge-bg);
       padding: 4px;
-      border-radius: 999px;
+      border-radius: 12px;
       gap: 4px;
+    }
+
+    .theme-switcher {
+      grid-template-columns: repeat(3, 1fr);
     }
 
     .lang-btn,
     .theme-btn {
       background: transparent;
       color: var(--muted);
-      padding: 5px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 0.8rem;
       font-weight: 600;
+    }
+
+    .lang-btn:hover,
+    .theme-btn:hover {
+      color: var(--text);
+      background: var(--card-hover);
     }
 
     .lang-btn.active,
@@ -377,17 +445,41 @@
     <header>
       <h1 id="appHeading">📻 ວິທະຍຸອອນລາຍ</h1>
       <div class="header-actions">
-        <div class="lang-switcher" role="group" aria-label="Language">
-          <button type="button" class="lang-btn active" data-lang-value="lo">ລາວ</button>
-          <button type="button" class="lang-btn" data-lang-value="th">ไทย</button>
-          <button type="button" class="lang-btn" data-lang-value="en">EN</button>
-          <button type="button" class="lang-btn" data-lang-value="vi">VI</button>
+        <div class="settings-wrap" id="settingsWrap">
+          <button
+            id="settingsBtn"
+            type="button"
+            class="btn-settings"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="settingsPopover"
+          >
+            <span>⚙️</span>
+            <span id="settingsLabel">ການຕັ້ງຄ່າ</span>
+          </button>
+
+          <div id="settingsPopover" class="settings-popover" role="dialog" aria-label="Settings">
+            <div>
+              <div id="langGroupTitle" class="settings-group-title">ພາສາ / Language</div>
+              <div class="lang-switcher" role="group" aria-label="Language">
+                <button type="button" class="lang-btn active" data-lang-value="lo">ລາວ</button>
+                <button type="button" class="lang-btn" data-lang-value="th">ไทย</button>
+                <button type="button" class="lang-btn" data-lang-value="en">EN</button>
+                <button type="button" class="lang-btn" data-lang-value="vi">VI</button>
+              </div>
+            </div>
+
+            <div>
+              <div id="themeGroupTitle" class="settings-group-title">ທີມ / Theme</div>
+              <div class="theme-switcher" role="group" aria-label="Theme">
+                <button type="button" class="theme-btn active" data-theme-value="dark">ມືດ</button>
+                <button type="button" class="theme-btn" data-theme-value="light">ສະຫວ່າງ</button>
+                <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
+              </div>
+            </div>
+          </div>
         </div>
-        <div class="theme-switcher" role="group" aria-label="Theme">
-          <button type="button" class="theme-btn active" data-theme-value="dark">ມືດ</button>
-          <button type="button" class="theme-btn" data-theme-value="light">ສະຫວ່າງ</button>
-          <button type="button" class="theme-btn" data-theme-value="neon">ນີອອນ</button>
-        </div>
+
         <div id="statusBadge" class="status-badge">ກຳລັງໂຫຼດ...</div>
       </div>
     </header>
@@ -436,6 +528,9 @@
       lo: {
         pageTitle: "ແອັບຟັງວິທະຍຸອອນລາຍ (Online Radio)",
         heading: "📻 ວິທະຍຸອອນລາຍ",
+        settings: "ການຕັ້ງຄ່າ",
+        langGroup: "ພາສາ",
+        themeGroup: "ທີມ",
         themeDark: "ມືດ",
         themeLight: "ສະຫວ່າງ",
         themeNeon: "ນີອອນ",
@@ -465,6 +560,9 @@
       th: {
         pageTitle: "แอปฟังวิทยุออนไลน์ (Online Radio)",
         heading: "📻 วิทยุออนไลน์",
+        settings: "การตั้งค่า",
+        langGroup: "ภาษา",
+        themeGroup: "ธีม",
         themeDark: "มืด",
         themeLight: "สว่าง",
         themeNeon: "นีออน",
@@ -494,6 +592,9 @@
       en: {
         pageTitle: "Online Radio App",
         heading: "📻 Online Radio",
+        settings: "Settings",
+        langGroup: "Language",
+        themeGroup: "Theme",
         themeDark: "Dark",
         themeLight: "Light",
         themeNeon: "Neon",
@@ -523,6 +624,9 @@
       vi: {
         pageTitle: "Ứng dụng Nghe Radio Trực tuyến",
         heading: "📻 Radio Trực tuyến",
+        settings: "Cài đặt",
+        langGroup: "Ngôn ngữ",
+        themeGroup: "Giao diện",
         themeDark: "Tối",
         themeLight: "Sáng",
         themeNeon: "Neon",
@@ -558,13 +662,19 @@
 
     let stations = [];
     let selectedGenre = ALL_GENRE;
-    let sortMode = "recent"; // "recent" | "default"
-    let recentMap = {}; // { [stationId]: timestampMs }
+    let sortMode = "recent";
+    let recentMap = {};
     let currentStation = null;
     let isPlaying = false;
 
     const audio = document.getElementById("audioPlayer");
     const appHeadingEl = document.getElementById("appHeading");
+    const settingsWrapEl = document.getElementById("settingsWrap");
+    const settingsBtn = document.getElementById("settingsBtn");
+    const settingsPopover = document.getElementById("settingsPopover");
+    const settingsLabelEl = document.getElementById("settingsLabel");
+    const langGroupTitleEl = document.getElementById("langGroupTitle");
+    const themeGroupTitleEl = document.getElementById("themeGroupTitle");
     const nowLabelEl = document.getElementById("nowLabel");
     const listTitleEl = document.getElementById("listTitle");
     const sortRecentBtn = document.getElementById("sortRecentBtn");
@@ -580,6 +690,29 @@
     const langButtons = document.querySelectorAll(".lang-btn");
 
     audio.volume = parseFloat(volumeSlider.value);
+
+    function setSettingsOpen(isOpen) {
+      settingsPopover.classList.toggle("open", isOpen);
+      settingsBtn.setAttribute("aria-expanded", String(isOpen));
+    }
+
+    settingsBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !settingsPopover.classList.contains("open");
+      setSettingsOpen(willOpen);
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!settingsWrapEl.contains(e.target)) {
+        setSettingsOpen(false);
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setSettingsOpen(false);
+      }
+    });
 
     function t(key) {
       const dict = I18N[currentLang] || I18N.lo;
@@ -645,6 +778,9 @@
       document.title = t("pageTitle");
 
       appHeadingEl.textContent = t("heading");
+      settingsLabelEl.textContent = t("settings");
+      langGroupTitleEl.textContent = t("langGroup");
+      themeGroupTitleEl.textContent = t("themeGroup");
       nowLabelEl.textContent = t("nowLabel");
       listTitleEl.textContent = t("listTitle");
       refreshBtn.textContent = t("refresh");
@@ -680,6 +816,7 @@
     langButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         applyLanguage(btn.dataset.langValue);
+        setSettingsOpen(false);
       });
     });
 
@@ -702,6 +839,7 @@
     themeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         applyTheme(btn.dataset.themeValue);
+        setSettingsOpen(false);
       });
     });
 
