@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="lo">
 <head>
@@ -698,8 +699,8 @@
     }
 
     .station-icon {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       border-radius: 11px;
       background: var(--badge-bg);
       color: var(--accent);
@@ -708,6 +709,15 @@
       justify-content: center;
       font-size: 1.15rem;
       flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .station-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
     }
 
     .station-text {
@@ -782,9 +792,9 @@
     }
 
     .station-list.grid-view .station-icon {
-      width: 48px;
+      width: 64px;
       height: 48px;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 1.35rem;
     }
 
@@ -1087,6 +1097,7 @@
   <script>
     const API_BASE_URL = "https://multi-app-api.saisathomevongvilay.workers.dev";
     const APP_NAME = "radio";
+    const LOCAL_PLAYLIST_URL = "./working-channels-with-logos.m3u8";
     const DEFAULT_STATION_NAME = "Lao National radio";
     const THEME_KEY = "online_radio_theme_v1";
     const LANG_KEY = "online_radio_lang_v1";
@@ -2173,13 +2184,63 @@
       }
     }
 
+    function isSafeLogoUrl(rawLogo) {
+      const v = String(rawLogo || "").trim();
+      if (!v) return false;
+      if (/^(\.\/)?logos\/[a-zA-Z0-9._-]+\.(svg|png|jpg|jpeg|webp)$/i.test(v)) return true;
+      try {
+        const u = new URL(v);
+        return u.protocol === "https:" || u.protocol === "http:";
+      } catch {
+        return false;
+      }
+    }
+
+    function parseM3u8Stations(text) {
+      const lines = String(text || "").split(/\r?\n/);
+      const out = [];
+      let pending = null;
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+        if (!line) continue;
+        if (line.startsWith("#EXTINF:")) {
+          const logoMatch = line.match(/tvg-logo="([^"]*)"/i);
+          const groupMatch = line.match(/group-title="([^"]*)"/i);
+          const commaIdx = line.lastIndexOf(",");
+          const title = commaIdx >= 0 ? line.slice(commaIdx + 1).trim() : "";
+          const rawLogo = logoMatch ? logoMatch[1].trim() : "";
+          pending = {
+            name: title,
+            genre: (groupMatch?.[1] || "General").trim() || "General",
+            logo: isSafeLogoUrl(rawLogo) ? rawLogo : ""
+          };
+        } else if (!line.startsWith("#") && pending) {
+          if (isSafeStreamUrl(line) && pending.name) {
+            out.push({
+              id: `m3u-${out.length + 1}`,
+              index: out.length,
+              name: pending.name,
+              genre: pending.genre,
+              url: line,
+              logo: pending.logo
+            });
+          }
+          pending = null;
+        }
+      }
+      return out;
+    }
+
     function normalizeStation(raw, index) {
+      const rawLogo = String(raw?.logo ?? raw?.icon ?? raw?.image ?? "").trim();
       return {
         id: String(raw?.id ?? ""),
         index,
         name: String(raw?.title ?? raw?.name ?? "").trim(),
         genre: String(raw?.genre ?? "General").trim() || "General",
         url: String(raw?.detail ?? raw?.url ?? "").trim(),
+        logo: isSafeLogoUrl(rawLogo) ? rawLogo : ""
       };
     }
 
@@ -2298,20 +2359,49 @@
       return filtered;
     }
 
+    async function loadLocalM3u8() {
+      try {
+        const res = await fetch(LOCAL_PLAYLIST_URL, { cache: "no-store" });
+        if (!res.ok) return [];
+        const text = await res.text();
+        return parseM3u8Stations(text);
+      } catch {
+        return [];
+      }
+    }
+
     async function loadStationsFromApi() {
       setStatus("loading", false);
       try {
-        const url = `${API_BASE_URL}/api/items?app=${encodeURIComponent(APP_NAME)}`;
-        const res = await fetch(url, { cache: "no-store" });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok) {
-          throw new Error(data.error || `HTTP ${res.status}`);
+        const localStations = await loadLocalM3u8();
+        const logoByName = new Map(
+          localStations
+            .filter((s) => s.logo)
+            .map((s) => [s.name.toLowerCase(), s.logo])
+        );
+
+        let apiStations = [];
+        try {
+          const url = `${API_BASE_URL}/api/items?app=${encodeURIComponent(APP_NAME)}`;
+          const res = await fetch(url, { cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && Array.isArray(data.items)) {
+            apiStations = data.items
+              .map((raw, idx) => {
+                const st = normalizeStation(raw, idx);
+                if (!st.logo) {
+                  const matchedLogo = logoByName.get(st.name.toLowerCase());
+                  if (matchedLogo) st.logo = matchedLogo;
+                }
+                return st;
+              })
+              .filter((s) => s.id && s.name && isSafeStreamUrl(s.url));
+          }
+        } catch (apiErr) {
+          console.warn("API unavailable, using local m3u8 playlist:", apiErr);
         }
 
-        const list = Array.isArray(data.items) ? data.items : [];
-        stations = list
-          .map((raw, idx) => normalizeStation(raw, idx))
-          .filter((s) => s.id && s.name && isSafeStreamUrl(s.url));
+        stations = apiStations.length > 0 ? apiStations : localStations;
 
         if (currentStation) {
           const matched = stations.find((s) => s.id === currentStation.id);
@@ -2383,7 +2473,20 @@
 
         const iconEl = document.createElement("div");
         iconEl.className = "station-icon";
-        iconEl.textContent = isCurrent && isPlaying ? "🔊" : "📻";
+
+        if (station.logo && !(isCurrent && isPlaying)) {
+          const img = document.createElement("img");
+          img.src = station.logo;
+          img.alt = station.name;
+          img.loading = "lazy";
+          img.addEventListener("error", () => {
+            img.remove();
+            iconEl.textContent = isCurrent && isPlaying ? "🔊" : "📻";
+          });
+          iconEl.appendChild(img);
+        } else {
+          iconEl.textContent = isCurrent && isPlaying ? "🔊" : "📻";
+        }
 
         const textWrap = document.createElement("div");
         textWrap.className = "station-text";
