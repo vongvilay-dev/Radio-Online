@@ -1,0 +1,297 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="./logos/102-1.svg",102
+http://media.login.in.th:1100/
+#EXTINF:-1 tvg-logo="./logos/104-green-fm-2.svg",104 Green Fm
+https://radio14.plathong.net/7072/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/106-family-news-radio-3.svg",106 Family News Radio
+https://radio11.plathong.net/7138/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/106-yes-radio-4.svg",106 Yes radio
+https://4096.radio2.thzhost.com/;stream
+#EXTINF:-1 tvg-logo="./logos/18k-5.svg",18K
+http://112.121.151.133:8147/live
+#EXTINF:-1 tvg-logo="./logos/8090-music-6.svg",8090 Music
+https://8090music.duckdns.org/listen/8090_music/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/88-5-mhz-voice-of-navy-7.svg",88.5 MHz. Voice of Navy
+http://rcp.plathong.net:7346/;?type=http&nocache=283
+#EXTINF:-1 tvg-logo="./logos/88-nice-peak-8.svg",88 nice peak
+http://rcp2.plathong.net:9924/
+#EXTINF:-1 tvg-logo="./logos/89-75-radio-trip-9.svg",89.75 Radio Trip
+http://media.login.in.th:1150/
+#EXTINF:-1 tvg-logo="./logos/90-5-delight-10.svg",90.5 Delight
+https://cdn-th2.livestreaming.in.th/shoutcast/8895
+#EXTINF:-1 tvg-logo="./logos/90-5-smart-news-11.svg",90.5 Smart News มิติข่าว
+http://live3.smartbomb.co.th:8624/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/91-5-fm-panzer-radio-station-12.svg",91.5 FM Panzer Radio Station
+http://radio.servradio.com:9398/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/93-5-top-radio-fm-13.svg",93.5 Top Radio FM
+https://a10.asurahosting.com:8250/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/94-bangkok-smile-14.svg",94 Bangkok Smile
+http://fm94.tv5.co.th:8000/fm94ch3
+#EXTINF:-1 tvg-logo="./logos/97qfm-15.svg",97qfm
+https://cdn-th2.livestreaming.in.th/shoutcast/8610
+#EXTINF:-1 tvg-logo="./logos/9-mcot-hd-digital-tv-channel-30-16.svg",ช่อง 9 MCOT HD: digital TV channel 30
+https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/channel-17.svg",บ้านธัมมะ
+https://radio10.plathong.net/7238/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-18.svg",เพลงลูกทุ่งหมอลำ กันตรึม
+https://inter.lannaradio.com/radio/8040/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-19.svg",เพื่อนเพลงสเตชั่น
+https://radio14.plathong.net/7060/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-20.svg",รักษ์ปักษ์ใต้เรดิโอ
+https://radio10.plathong.net/7100/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-21.svg",ลูกทุ่งเน็ตเวิร์ค
+http://media.login.in.th:8200/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/https-thainetradio-com-8014-22.svg",ลูกทุ่งแม็กซาโก้https://thainetradio.com:8014
+https://thainetradio.com:8014/
+#EXTINF:-1 tvg-logo="./logos/channel-23.svg",ลูกทุ่ง รักไทย ๙๐
+http://radio11.plathong.net:8896/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/am-792khz-24.svg",วพท. am 792KHZ กรุงเทพฯ
+https://radio9.plathong.net/7162/;
+#EXTINF:-1 tvg-logo="./logos/channel-25.svg",วัดปากบ่อ
+http://radio1.siamlivehost.com:8001/;
+#EXTINF:-1 tvg-logo="./logos/channel-26.svg",วัดป่าไทรงาม
+https://radio10.plathong.net/7110/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-27.svg",วิทยุเสียงอิสลาม
+https://radio12.plathong.net/7234/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-28.svg",สถานีวิทยุกระจายเสียง ททบ.
+http://fm94.tv5.co.th:8000/fm94.m3u
+#EXTINF:-1 tvg-logo="./logos/am-891-khz-29.svg",สถานีวิทยุกระจายเสียงแห่งประเทศไทย (AM 891 KHz)
+https://cdn-edge.iiptvcdn.com/radio_edge/51dd-90a9-c6ae-c7f7-49d4/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/fm-92-5-mhz-30.svg",สถานีวิทยุกระจายเสียงแห่งประเทศไทย (FM 92.5 MHz)
+https://cdn-edge.iiptvcdn.com/radio_edge/45d4-d521-cbfc-d686-0123/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/am-1197-khz-stereo-31.svg",สถานีวิทยุจังหวัดทหารบกลพบุรี AM 1197 KHz. Stereo
+https://mdr13.ddns.net/radio/am1197
+#EXTINF:-1 tvg-logo="./logos/channel-32.svg",สบายดี เรดิโอ
+https://radio9.plathong.net/7264/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/fm-91-mhz-33.svg",สวท.แพร่ FM 91 MHz
+https://radio-org-01-ott.prd.go.th/pre_fm91
+#EXTINF:-1 tvg-logo="./logos/91-34.svg",สวพ.91
+http://122.155.16.48:8955/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/channel-35.svg",สังฆทานธรรม
+https://cdn-th2.livestreaming.in.th/shoutcast/8615
+#EXTINF:-1 tvg-logo="./logos/bangkok-community-radio-36.svg",Bangkok Community Radio
+https://bcr.radiocult.fm/stream
+#EXTINF:-1 tvg-logo="./logos/banmai-radio-37.svg",banmai radio
+https://radio10.plathong.net/7590/;stream.mp3?type=http
+#EXTINF:-1 tvg-logo="./logos/beats-fm-38.svg",BEATs FM
+https://radio14.plathong.net/7208/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/bkk-fm-39.svg",BKK.FM
+https://rsas.bkk.fm/radio
+#EXTINF:-1 tvg-logo="./logos/bluewave-97-40.svg",Bluewave 97
+https://80sv2.hostpleng.com/?url=http://112.121.151.133:8109/stream
+#EXTINF:-1 tvg-logo="./logos/bluewave-97-cr-41.svg",Bluewave 97 (CR)
+http://112.121.151.133:8109/live
+#EXTINF:-1 tvg-logo="./logos/bp-radio-thailand-42.svg",BP Radio Thailand
+http://103.22.182.105:8244/
+#EXTINF:-1 tvg-logo="./logos/capitol-fm-43.svg",Capitol.fm
+http://atlanticthai.primcast.com:5898/
+#EXTINF:-1 tvg-logo="./logos/chiang-mai-radio-93-75-44.svg",Chiang Mai Radio 93.75
+http://112.121.151.133:8124/live
+#EXTINF:-1 tvg-logo="./logos/chili-radio-thailand-45.svg",Chili Radio Thailand
+https://stream.chiliradio.app/chiliclassics
+#EXTINF:-1 tvg-logo="./logos/chula-radio-plus-46.svg",Chula Radio Plus
+https://media.curadio.chula.ac.th/live/liveradio128/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/city-radio-pattaya-47.svg",City Radio Pattaya
+https://media.onair.one:8200/stream/1/?v=1769497160087
+#EXTINF:-1 tvg-logo="./logos/cool-fahrenheit-48.svg",Cool fahrenheit
+https://coolism-web3rd.cdn.byteark.com/stream/1/
+#EXTINF:-1 tvg-logo="./logos/cool-fahrenheit-49.svg",Cool Fahrenheit
+https://coolism-web.cdn.byteark.com/;stream/1
+#EXTINF:-1 tvg-logo="./logos/dontreeseason-modern-9875-fm-50.svg",DontreeSeason Modern 9875 FM
+https://80.hostpleng.com/api.php?url=http://112.121.150.133:8203/live
+#EXTINF:-1 tvg-logo="./logos/efm-94-51.svg",EFM 94
+https://atimehd2.smartclick.co.th/efm/hls/efm.m3u8
+#EXTINF:-1 tvg-logo="./logos/eingdoi-radio-thailand-52.svg",Eingdoi Radio Thailand
+https://radio1.ohmi-design.com/8170/stream1
+#EXTINF:-1 tvg-logo="./logos/fabulous-103-53.svg",Fabulous 103
+https://fabulous.thailandstreaming.net/fabulous.mp3
+#EXTINF:-1 tvg-logo="./logos/farclubradio-54.svg",Farclubradio
+https://radio14.plathong.net/7030/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/flex-104-5-55.svg",Flex 104.5
+https://streaming.flexconnect.net/voiceflex/voiceflex/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/fm-100-5-mcot-news-network-56.svg",FM 100.5 MCOT News Network
+http://rstream.mcot.net:8000/fm1005
+#EXTINF:-1 tvg-logo="./logos/fm-100-5-mhz-mcot-news-network-57.svg",FM 100.5 MHz MCOT news network
+https://play-fm1005.mcot.net/fm1005/fm1005.m3u8
+#EXTINF:-1 tvg-logo="./logos/fm-103-mhz-58.svg",FM 103 MHz คนลูกทุ่ง
+http://fm94.tv5.co.th:8000/armystream
+#EXTINF:-1 tvg-logo="./logos/fm-91-59.svg",FM 91
+https://www.fm91bkk.com:8900/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/fm-93-50-mhz-60.svg",FM 93.50 MHz บ้านใหม่ เรดิโอ
+https://radio10.plathong.net/7590/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/fm-94-61.svg",Fm 94
+https://radio.lnr.org.la/fm94
+#EXTINF:-1 tvg-logo="./logos/fm-95-62.svg",FM 95 ลูกทุ่งมหานคร
+https://play-fm95.mcot.net/fm95/fm95.m3u8
+#EXTINF:-1 tvg-logo="./logos/fm-96-mhz-zaab-news-radio-63.svg",FM 96 MHz. Zaab news radio
+https://sapircast.caster.fm:17039/aRsGW
+#EXTINF:-1 tvg-logo="./logos/fm99-new-64.svg",fm99 new
+https://play-fm99.mcot.net/fm99/fm99.m3u8
+#EXTINF:-1 tvg-logo="./logos/fmpramong-chiang-rai-fm103-00-mhz-65.svg",FMPRAMONG Chiang Rai FM103.00 MHz.
+http://103.253.72.164:9568/
+#EXTINF:-1 tvg-logo="./logos/friends-bangkok-66.svg",Friends Bangkok
+https://c14.radioboss.fm:8369/stream
+#EXTINF:-1 tvg-logo="./logos/gmm25-digital-tv-channel-25-67.svg",GMM25: digital TV channel 25
+https://fastly.live.brightcove.com/6392745120112/ap-southeast-1/6415628290001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoicWN6dGF6LmVncmVzcy5wcHRpOHciLCJhY2NvdW50X2lkIjoiNjQxNTYyODI5MDAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1NjI4MjkwMDAxIl0sImp0aSI6IjYzOTI3NDUxMjAxMTIifQ.w9Q_oqsE_WFClGF5tLVDtHnz5zfHHgNpumxVYNx4yYw/playlist-hls.m3u8
+#EXTINF:-1 tvg-logo="./logos/gold-radio-68.svg",GOLD Radio
+https://streaming.live365.com/a94344
+#EXTINF:-1 tvg-logo="./logos/good-fm-thailand-69.svg",Good fm Thailand
+https://a.hostpleng.cloud/8062/live.mp3
+#EXTINF:-1 tvg-logo="./logos/great-93-fm-70.svg",Great 93 FM
+https://radio.vpsthai.net/proxy/chydhnxz/stream/1/
+#EXTINF:-1 tvg-logo="./logos/green-wave-106-5-71.svg",Green Wave 106.5
+https://atimehd2.smartclick.co.th/greenwave/hls/greenwave.m3u8
+#EXTINF:-1 tvg-logo="./logos/huahin-radio-72.svg",Huahin Radio
+https://radio10.plathong.net/7008/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/ibestradio-73.svg",Ibestradio
+https://radio11.plathong.net/7040/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/isan-fm-98-74.svg",Isan FM 98
+http://radio11.plathong.net:8900/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/jakkajee-radio-station-75.svg",Jakkajee Radio Station
+https://inter.lannaradio.com/radio/8020/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/jesus-coming-fm-thai-76.svg",Jesus Coming FM - Thai
+http://live.jesuscomingfm.com:8304/
+#EXTINF:-1 tvg-logo="./logos/js100-77.svg",JS100
+http://103.246.19.203:8004/stream?type=http&nocache=145
+#EXTINF:-1 tvg-logo="./logos/js-100-78.svg",JS 100
+http://103.246.19.203:8004/stream
+#EXTINF:-1 tvg-logo="./logos/keangun-radio-79.svg",Keangun Radio เขียนกันเรดิโอ
+https://radio9.plathong.net/7054/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/khonrrakradio-80.svg",Khonrrakradio
+https://radio14.plathong.net/7338
+#EXTINF:-1 tvg-logo="./logos/konsurin-radio-81.svg",Konsurin radio
+https://radio10.plathong.net/7230/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/krb-radio-1-82.svg",KRB Radio 1
+https://radio1.ohmi-design.com/8086/;
+#EXTINF:-1 tvg-logo="./logos/krb-radio-2-83.svg",KRB Radio 2
+https://nontawat3664.i234.me:8443/stream
+#EXTINF:-1 tvg-logo="./logos/krb-radio-3-84.svg",KRB Radio 3
+https://pakeefm.org/stream/300006/
+#EXTINF:-1 tvg-logo="./logos/lao-national-radio-85.svg",Lao National radio
+https://radio.lnr.org.la/fm103
+#EXTINF:-1 tvg-logo="./logos/looktung-eingdoi-86.svg",Looktung Eingdoi
+https://radio.garden/api/ara/content/listen/8n_MZrpC/channel.mp3
+#EXTINF:-1 tvg-logo="./logos/looktung-eingdoi-87.svg",Looktung Eingdoi
+https://inter.lannaradio.com/radio/8000/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/looktung-eingdoi-station-88.svg",Looktung Eingdoi Station เพลงลูกทุ่ง เพื่อชีวิต
+https://inter.lannaradio.com/radio/8000/radio.aac
+#EXTINF:-1 tvg-logo="./logos/love-radio-93-fm-89.svg",Love Radio 93 FM
+https://media.onair.one:8090/onair
+#EXTINF:-1 tvg-logo="./logos/mazz-90.svg",Mazz
+http://radio1.comgig.com:4096/stream.m4a
+#EXTINF:-1 tvg-logo="./logos/mcot-100-5-91.svg",MCOT 100.5
+https://lcdn.mcot.net/RadioLive/smil:fm1005_live.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/mcot-chumphon-amphoe-lang-suan-fm-104-75-92.svg",MCOT Chumphon (Amphoe Lang Suan) FM 104.75
+https://lb-media.mcot.net/RegionRadio/ChumphonLangsuan.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/mcot-loei-fm-100-00-93.svg",MCOT Loei FM 100.00
+https://lb-media.mcot.net/RegionRadio/Loei.stream_aac/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/met-107-94.svg",MET 107
+https://play-fm107.mcot.net/fm107/fm107.m3u8
+#EXTINF:-1 tvg-logo="./logos/mjuradio-fm-95-50-mhz-95.svg",MjuRadio FM 95.50 MHz
+https://hp2.hostpleng.cloud/9000/stream
+#EXTINF:-1 tvg-logo="./logos/mommaemradio-96.svg",Mommaemradio
+https://radio.garden/api/ara/content/listen/JQQSk8M9/channel.mp3?r=1&1722272627481
+#EXTINF:-1 tvg-logo="./logos/mommaemradio-97.svg",Mommaemradio
+http://112.121.150.133:9386/autodj
+#EXTINF:-1 tvg-logo="./logos/mun-forward-103-98.svg",MUN Forward 103
+https://cdn-th2.livestreaming.in.th/shoutcast/8730
+#EXTINF:-1 tvg-logo="./logos/mun-forward-xtra-88-99.svg",MUN Forward Xtra 88
+https://cdn-th2.livestreaming.in.th/shoutcast/8795
+#EXTINF:-1 tvg-logo="./logos/nbt2hd-100.svg",NBT2HD
+https://cdn-edge.iiptvcdn.com/live_event/smil:f180-054a-38d7-ce66-f7cf.smil/playlist.m3u8
+#EXTINF:-1 tvg-logo="./logos/nbt-central-digital-tv-channel-11-101.svg",NBT Central: digital TV channel 11
+https://cdn-edge.iiptvcdn.com/live_event/smil:6ee0-5126-0cee-7ba2-18b7.smil/playlist.m3u8?null
+#EXTINF:-1 tvg-logo="./logos/nbt-north-digital-tv-channel-11-102.svg",NBT North: digital TV channel 11
+https://cdn-edge.iiptvcdn.com/live_event/smil:4f6e-aa34-2034-5492-c82d.smil/playlist.m3u8?null
+#EXTINF:-1 tvg-logo="./logos/nbt-north-ease-digital-tv-channel-11-103.svg",NBT North Ease: digital TV channel 11
+https://cdn-edge.iiptvcdn.com/live_event/smil:98ff-027d-46aa-1a6a-8480.smil/playlist.m3u8?null
+#EXTINF:-1 tvg-logo="./logos/nbt-south-digital-tv-channel-11-104.svg",NBT South: digital tv channel 11
+https://cdn-edge.iiptvcdn.com/live_event/smil:a834-75a7-a662-db55-5fa3.smil/playlist.m3u8?null
+#EXTINF:-1 tvg-logo="./logos/northeastenjoymusic-105.svg",Northeastenjoymusic
+https://radio10.plathong.net/7084/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/onairplus-city-radio-pattaya-106.svg",onairPLUS | City Radio Pattaya
+https://media.onair.one:8200/
+#EXTINF:-1 tvg-logo="./logos/one31-digital-tv-channel-31-107.svg",One31: digital TV channel 31
+https://fastly.live.brightcove.com/6393158620112/ap-southeast-1/6415628290001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoicWN6dGF6LmVncmVzcy5wcHRpOHciLCJhY2NvdW50X2lkIjoiNjQxNTYyODI5MDAwMSIsImVobiI6ImZhc3RseS5saXZlLmJyaWdodGNvdmUuY29tIiwiaXNzIjoiYmxpdmUtcGxheWJhY2stc291cmNlLWFwaSIsInN1YiI6InBhdGhtYXB0b2tlbiIsImF1ZCI6WyI2NDE1NjI4MjkwMDAxIl0sImp0aSI6IjYzOTMxNTg2MjAxMTIifQ.Pv-kHDlJaV05HiJ2AQmS3PnV2ZQg7ovszKptAGg1EN0/playlist-hls.m3u8
+#EXTINF:-1 tvg-logo="./logos/patani-fm-108.svg",Patani FM
+https://radio.patani.cc/live
+#EXTINF:-1 tvg-logo="./logos/phuket-global-radio-109.svg",Phuket Global Radio
+https://radio.spectrummediasolutions.co.uk/listen/phuket_global_radio/radio.mp3
+#EXTINF:-1 tvg-logo="./logos/phuket-live-89-5-110.svg",Phuket LIVE 89.5
+https://4118.radio4.thzhost.com/
+#EXTINF:-1 tvg-logo="./logos/radio-btr-111.svg",Radio BTR
+https://cp11.serverse.com/proxy/radiohappyplus?mp=%2Fstream&1697437438930=
+#EXTINF:-1 tvg-logo="./logos/radio-red-phuket-112.svg",Radio Red Phuket
+https://stream.chiliradio.app/radiored
+#EXTINF:-1 tvg-logo="./logos/radio-samui-online-113.svg",Radio Samui Online
+https://stream.mixadance.fm/radiosamui
+#EXTINF:-1 tvg-logo="./logos/radio-trip-phuket-89-75-114.svg",Radio Trip Phuket 89.75
+http://media.login.in.th:1150/stream.nsv
+#EXTINF:-1 tvg-logo="./logos/rad-radio-115.svg",Rad Radio
+http://radio1.serverradio.net:8592/;?type=http
+#EXTINF:-1 tvg-logo="./logos/requestradio-alt-116.svg",RequestRadio เพื่อชีวิต (Alt)
+https://ozone2.javmemory.com/Forlife.mp3
+#EXTINF:-1 tvg-logo="./logos/requestradio-alt-117.svg",RequestRadio ลูกทุ่ง (Alt)
+https://ozone2.javmemory.com/Looktung.mp3
+#EXTINF:-1 tvg-logo="./logos/requestradio-inter-alt-118.svg",RequestRadio Inter (Alt)
+https://ozone2.javmemory.com/Inter.mp3
+#EXTINF:-1 tvg-logo="./logos/requestradio-string-alt-119.svg",RequestRadio String (Alt)
+https://ozone2.javmemory.com/Music.mp3
+#EXTINF:-1 tvg-logo="./logos/rire-et-chansons-3-ans-de-rire-120.svg",RIRE ET CHANSONS 3 ANS DE RIRE
+https://streaming.nrjaudio.fm/ouvtfsoarp52
+#EXTINF:-1 tvg-logo="./logos/smooth-105-5-rstream-121.svg",Smooth 105.5 (RStream)
+http://rstream.mcot.net:8000/fm1055
+#EXTINF:-1 tvg-logo="./logos/soraya-radio-122.svg",Soraya Radio
+https://radio14.plathong.net/7146/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/sukson-123.svg",Sukson
+http://stream.pjcdn.com:9000/SuksonRadio?t=1461247913065
+#EXTINF:-1 tvg-logo="./logos/sukson-radio-thai-easy-listening-station-124.svg",Sukson Radio - Thai Easy Listening Station
+https://stream.pjcdn.com:9000/SuksonRadio
+#EXTINF:-1 tvg-logo="./logos/sunshine-radio-125.svg",Sunshine Radio
+https://cdn-th2.livestreaming.in.th/shoutcast/8030
+#EXTINF:-1 tvg-logo="./logos/sunshine-radio-pattaya-126.svg",sunshine radio Pattaya
+https://cdn-th2.login.in.th/shoutcast/8030
+#EXTINF:-1 tvg-logo="./logos/surf-radio-127.svg",Surf Radio
+https://stream.surf.radio/surf1025
+#EXTINF:-1 tvg-logo="./logos/talay-90-25fm-128.svg",talay 90.25FM
+https://stream.talay.asia/talay
+#EXTINF:-1 tvg-logo="./logos/thai-muslim-radio-129.svg",Thai Muslim Radio
+https://radio12.plathong.net/7234/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/thai-muslim-radio-130.svg",Thai Muslim Radio
+http://radio12.plathong.net:7234/
+#EXTINF:-1 tvg-logo="./logos/thai-pbs-tv-131.svg",Thai PBS TV
+http://thaipbs-live.cdn.byteark.com/live-en/playlist_720p/index.m3u8
+#EXTINF:-1 tvg-logo="./logos/thairadio-96-5-thinking-132.svg",ThaiRadio 96.5 thinking
+https://live-org-01-cdn.mcot.net/radiocdn_edge/fm965.stream_aac/chunklist.m3u8
+#EXTINF:-1 tvg-logo="./logos/thai-radio-surin-133.svg",THAI RADIO Surin
+http://streaming1.thai-radio.net/SurinHD
+#EXTINF:-1 tvg-logo="./logos/thespot-fm-134.svg",theSPOT.fm
+https://rsas.bkk.fm/spot
+#EXTINF:-1 tvg-logo="./logos/three-tops-135.svg",Three Tops
+http://myradio.plathong.net:8068/
+#EXTINF:-1 tvg-logo="./logos/top-news-136.svg",Top News
+https://live.topnews.co.th/hls/topnews.m3u8
+#EXTINF:-1 tvg-logo="./logos/top-news-live1-low-240p-137.svg",Top News (Live1 - Low 240p)
+https://live.topnews.co.th/hls/topnews_a_240.m3u8
+#EXTINF:-1 tvg-logo="./logos/top-viewpoint-radio-93-75-fm-138.svg",Top Viewpoint Radio 93.75 FM.
+https://radio9.plathong.net/7146/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/tp-tv-channel-digital-tv-channel-10-139.svg",TP TV channel: digital TV channel 10
+https://tv-live.tpchannel.org/live/tv.m3u8
+#EXTINF:-1 tvg-logo="./logos/traffic-pro-140.svg",Traffic pro
+http://122.155.16.48:8955/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/voice-of-navy-141.svg",Voice of Navy
+https://radio12.plathong.net/7346/stream.mp3
+#EXTINF:-1 tvg-logo="./logos/voice-of-navy-fm-88-5-mhz-142.svg",Voice of Navy FM 88.5 MHz.
+http://rcp.plathong.net:7346/
+#EXTINF:-1 tvg-logo="./logos/vybe-103-5-143.svg",Vybe 103.5
+https://radio14.plathong.net/7154/;stream.mp3
+#EXTINF:-1 tvg-logo="./logos/vybe-103-5-144.svg",VYBE 103.5 ลำปาง
+https://radio9.plathong.net/7076
+#EXTINF:-1 tvg-logo="./logos/yes-radio-thai-145.svg",Yes Radio Thai
+http://27.254.65.244:8000/
+#EXTINF:-1 tvg-logo="./logos/yesterday-146.svg",Yesterday
+https://4122.radio4.thzhost.com/stream
+#EXTINF:-1 tvg-logo="./logos/yesterday-147.svg",Yesterday
+http://radio2.comgig.com:4122/stream.mp4
+#EXTINF:-1 tvg-logo="./logos/yesterday-106-5-148.svg",Yesterday 106.5
+http://radio4.thzhost.com:4122/
